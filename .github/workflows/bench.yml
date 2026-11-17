@@ -1,0 +1,48 @@
+name: bench
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      client:
+        description: "fake or http"
+        default: "fake"
+  repository_dispatch:
+    types: [bench-run]  # sent by the main Cervello repo on agent-code PRs (M3)
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest -q
+
+  run:
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev,http]"
+      - name: Run suite
+        env:
+          CERVELLO_BENCH_URL: ${{ secrets.CERVELLO_BENCH_URL }}
+          CERVELLO_BENCH_TOKEN: ${{ secrets.CERVELLO_BENCH_TOKEN }}
+        run: |
+          cervello-bench run --suite cases/ \
+            --client "${{ github.event.inputs.client || 'http' }}" \
+            --replay replay --max-cost-usd 5 --out results/ >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bench-results
+          path: results/
+      # TODO(M3): on repository_dispatch, post results as a comment on the main-repo PR
+      # using client_payload.pr_number and a token scoped to that repo.

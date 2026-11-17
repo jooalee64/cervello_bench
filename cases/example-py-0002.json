@@ -1,0 +1,11 @@
+{
+  "case_id": "example-py-0002",
+  "repo": "PLACEHOLDER/replace-with-real-repo",
+  "base_sha": "0000000",
+  "bug_report": "Pagination skips the last page when total is an exact multiple of page size.",
+  "language": "python",
+  "labels": [
+    "example"
+  ],
+  "expected_files": []
+}

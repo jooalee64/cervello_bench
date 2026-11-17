@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cervello-bench"
+version = "0.1.0"
+description = "Replay benchmark for the Cervello agent pipeline"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+http = ["httpx>=0.27"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+cervello-bench = "cervello_bench.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cervello_bench*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
