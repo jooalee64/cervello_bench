@@ -10,7 +10,7 @@ GATE_RESOLVE_MIN = 0.70
 GATE_REVISION_MAX = 0.25
 GATE_WEEKS = 4
 
-
+#data class
 @dataclass
 class SuiteScore:
     cases: int
