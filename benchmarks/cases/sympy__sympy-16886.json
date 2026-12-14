@@ -1,0 +1,13 @@
+{
+  "id": "sympy__sympy-16886",
+  "stage": "dogfood",
+  "repo_url": "https://github.com/sympy/sympy",
+  "base_branch": "main",
+  "ticket_title": "Morse encoding for \"1\" is not correct",
+  "ticket_body": "The current Morse mapping in simpy.crypto.crypto contains an incorrect mapping of \n`\"----\": \"1\"`   \n\nThe correct mapping is `\".----\": \"1\"`.",
+  "truth_files": [
+    "sympy/crypto/crypto.py"
+  ],
+  "hidden_test_cmd": "PYTHONWARNINGS='ignore::UserWarning,ignore::SyntaxWarning' bin/test -C --verbose sympy/crypto/tests/test_crypto.py",
+  "pinned_sha": "c50643a49811e9fe2f4851adff4313ad46f7325e"
+}

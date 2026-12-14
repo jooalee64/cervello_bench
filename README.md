@@ -46,6 +46,8 @@ cervello_bench/
   report.py       markdown + JSON (leaderboard) output
   cli.py          `cervello-bench run|report|gate`
 cases/            golden set, one JSON file per case
+benchmarks/       SWE-bench Verified ticket cases + gold sidecars
+scripts/          convert_swebench.py, check_gold.py
 docs/             plan, hook contracts, metric definitions
 tests/            pytest, runs offline
 ```
@@ -57,6 +59,8 @@ pip install -e ".[dev]"
 pytest
 cervello-bench run --suite cases/ --client fake --out results/
 cervello-bench report results/latest.json
+python scripts/convert_swebench.py --download --n 50 --out benchmarks
+python scripts/check_gold.py --cases benchmarks/cases --gold benchmarks/gold --mode docker --prune
 ```
 
 ## Rules
