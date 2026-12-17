@@ -1,0 +1,13 @@
+id = "django-boolean-null-negation-001"
+split = "heldout"
+family = "django"
+source = "historical"
+source_url = "https://github.com/django/django/commit/4bbc27c8686f10f9556cef02dbfa9f5157fbcf56"
+notes = "pending_human_review. Django later recorded this as Regression in 4bbc27c8686f10f9556cef02dbfa9f5157fbcf56."
+
+[[truth]]
+path = "django/db/backends/base/operations.py"
+start_line = 726
+end_line = 739
+category = "logic"
+description = "conditional_expression_supported_in_where_clause() now returns False for ordinary conditional expressions on backends without a native boolean field. Negated nullable booleans are then compiled through a CASE that maps NULL to 0, so NULL is not preserved."

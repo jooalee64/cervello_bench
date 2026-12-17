@@ -1,0 +1,65 @@
+{
+  "task": "task2_eval_noise",
+  "status": "blocked",
+  "evaluation_executed": false,
+  "duplicate_run": false,
+  "existing_baseline_found": false,
+  "hooman_results_found": false,
+  "substituted_provider": false,
+  "inspected_at": "2026-12-15T10:30:00+09:00",
+  "cli": {
+    "cervello_eval_binary": null,
+    "cervello_binary": "/Users/jooalee/.local/bin/cervello",
+    "cervello_version": "0.2.0",
+    "eval_help": "cervello eval {validate,run}",
+    "supported_commands": [
+      "cervello eval validate <PATHS>...",
+      "cervello eval run --case <CASE> [--provider <PROVIDER>] [--model <MODEL>] [--strategy a|b|c|d] [--json]"
+    ],
+    "unsupported_or_absent_flags": [
+      "--repeats",
+      "--split",
+      "suite",
+      "cervello-eval"
+    ]
+  },
+  "provider": {
+    "requested": "gemini",
+    "requested_tier": "Gemini Free",
+    "gemini_api_key": "unset",
+    "models_check": "UNREACHABLE — provider 'gemini' needs GEMINI_API_KEY to be set",
+    "default_provider": "anthropic",
+    "gemini_requires_model_flag": true
+  },
+  "dev_split": {
+    "verify_dir_present": false,
+    "suite_with_split_dev_present": false,
+    "only_local_dev_case": "/Users/jooalee/cervello-cli/examples/payments-idempotency",
+    "example_validate": "ok  payments-idempotency-001 (dev, 1 truth)"
+  },
+  "schema": {
+    "eval_run_result": "/Users/jooalee/cervello-cli/schema/eval_run_result.schema.json",
+    "eval_case": "/Users/jooalee/cervello-cli/schema/eval_case.schema.json",
+    "verify_schema_in_bench_repo": false,
+    "matching_readme": null
+  },
+  "existing_runs": {
+    "runs_jsonl": [],
+    "reports": []
+  },
+  "blockers": [
+    "No cervello-eval binary is installed. The manager command cervello-eval suite --repeats 5 is not available.",
+    "Installed cervello eval has no --repeats, --split, or suite scorer.",
+    "GEMINI_API_KEY is unset, so Gemini Free cannot run.",
+    "No production dev-split suite is present in this repo or nearby checkouts.",
+    "Hooman's existing-model baseline runs were not found.",
+    "No local precision/recall matching implementation or verify/eval/README.md was found."
+  ],
+  "next_actions": [
+    "Ask Hooman for the cervello-eval binary or main-repo verify/ suite, plus any baseline runs he already produced.",
+    "Export GEMINI_API_KEY for the Gemini Free account. Do not substitute mock, Ollama, Claude, or another provider.",
+    "Run cervello models --remote gemini and choose the free-tier model id. The CLI requires --model for gemini.",
+    "Place the real dev split where cervello eval validate can see case.toml directories with split = \"dev\".",
+    "If the delivered CLI is still cervello eval run, repeat that command five times per dev case and score with the repository matching rules once those rules are available. Do not invent --repeats."
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mock": true,
+  "session_id": "mock-fail-plan",
+  "events": [
+    {"step": 1, "stage": "triage", "type": "llm_call", "status": "ok"},
+    {"step": 2, "stage": "plan", "type": "llm_call", "status": "failed", "reason": "plan omitted the failing test"}
+  ]
+}

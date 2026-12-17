@@ -1,0 +1,13 @@
+Task 2 evaluation was not executed.
+
+Reason: Gemini Free is not configured (GEMINI_API_KEY unset), cervello-eval is not installed, and the production dev split is not present.
+
+No Gemini, mock, Ollama, or other-provider eval runs were started.
+
+Offline CervelloBench unit tests (not an evaluation noise measurement):
+
+$ .venv/bin/pytest -q
+............................                                             [100%]
+28 passed in 0.08s
+
+These unit tests do not measure review precision, recall, or run-to-run noise.

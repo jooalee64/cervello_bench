@@ -1,0 +1,27 @@
+{
+  "status": "not_computed",
+  "reason": "No evaluation runs were executed, so precision, recall, and run-to-run variance cannot be calculated.",
+  "n_runs": 0,
+  "metrics_source": null,
+  "precision": {
+    "mean": null,
+    "sample_std": null,
+    "min": null,
+    "max": null,
+    "range": null,
+    "run_to_run_differences": []
+  },
+  "recall": {
+    "mean": null,
+    "sample_std": null,
+    "min": null,
+    "max": null,
+    "range": null,
+    "run_to_run_differences": []
+  },
+  "notes": [
+    "Finding counts are not precision or recall.",
+    "The installed cervello eval run --json output is one EvalRunResult per case. It does not emit suite precision or recall.",
+    "Matching rules from verify/eval/README.md were not available locally, so no substitute scorer was used."
+  ]
+}

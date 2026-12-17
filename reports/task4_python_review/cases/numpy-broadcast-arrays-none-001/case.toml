@@ -1,0 +1,13 @@
+id = "numpy-broadcast-arrays-none-001"
+split = "heldout"
+family = "numpy"
+source = "historical"
+source_url = "https://github.com/numpy/numpy/commit/0fbafa8fce925c199df8375e20db2596e0e8e1ac"
+notes = "pending_human_review. Introducing commit for NumPy #26214. Follow-up #32823 and revert #32861 document the None/nditer defect and the unintended read-only change."
+
+[[truth]]
+path = "numpy/lib/_stride_tricks_impl.py"
+start_line = 642
+end_line = 645
+category = "logic"
+description = "broadcast_arrays() hands raw arguments to np.nditer. A bare None is treated as an output request, so np.broadcast_arrays(arr, None) returns uninitialized writeable memory instead of broadcasting None as an object array."

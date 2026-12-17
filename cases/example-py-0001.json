@@ -1,0 +1,11 @@
+{
+  "case_id": "example-py-0001",
+  "repo": "PLACEHOLDER/replace-with-real-repo",
+  "base_sha": "0000000",
+  "bug_report": "Crash when config file is empty: `load_config` raises KeyError instead of using defaults.",
+  "language": "python",
+  "labels": [
+    "example"
+  ],
+  "expected_files": []
+}

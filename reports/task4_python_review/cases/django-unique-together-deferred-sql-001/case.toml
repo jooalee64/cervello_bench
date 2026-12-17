@@ -1,0 +1,13 @@
+id = "django-unique-together-deferred-sql-001"
+split = "heldout"
+family = "django"
+source = "historical"
+source_url = "https://github.com/django/django/commit/cd385e6b8c16b51f68c1f220ff09a4cfd679af0c"
+notes = "pending_human_review. Django later recorded this as Regression in cd385e6b8c16b51f68c1f220ff09a4cfd679af0c."
+
+[[truth]]
+path = "django/db/backends/base/schema.py"
+start_line = 671
+end_line = 682
+category = "logic"
+description = "Removing unique_together deletes the first deferred SQL statement that references the same table and columns. An unrelated deferred statement on those columns can be dropped, so later schema operations lose SQL they still need."

@@ -1,0 +1,13 @@
+id = "django-form-media-safestring-001"
+split = "heldout"
+family = "django"
+source = "historical"
+source_url = "https://github.com/django/django/commit/bc9bed573ce39c3b739a4a3b7848816d464b6bdc"
+notes = "pending_human_review. The later Django fix #37262 restored html-safe media strings. The defective normalization landed in bc9bed573c, after the stylesheet-object feature in 8096b525."
+
+[[truth]]
+path = "django/forms/widgets.py"
+start_line = 154
+end_line = 161
+category = "api_contract"
+description = "Media.__init__ converts every str js/css entry into Script or Stylesheet. SafeString is a str subclass, so mark_safe('<script ...>') is treated as an asset path, passed through static(), and percent-encoded instead of being rendered verbatim."

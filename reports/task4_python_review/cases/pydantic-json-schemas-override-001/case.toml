@@ -1,0 +1,13 @@
+id = "pydantic-json-schemas-override-001"
+split = "heldout"
+family = "pydantic"
+source = "historical"
+source_url = "https://github.com/pydantic/pydantic/commit/8fb804027c9bde3c96ec8bb14b7b22affdcb6ae4"
+notes = "pending_human_review. Pydantic #13890 later reverted by #13951 after issue #13950."
+
+[[truth]]
+path = "pydantic/type_adapter.py"
+start_line = 768
+end_line = 768
+category = "api_contract"
+description = "TypeAdapter.json_schemas() calls the private _generate_definitions() helper. A custom GenerateJsonSchema.generate_definitions() override is skipped, so callers silently get default schemas."

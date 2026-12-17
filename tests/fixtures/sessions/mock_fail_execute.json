@@ -1,0 +1,9 @@
+{
+  "mock": true,
+  "session_id": "mock-fail-execute",
+  "events": [
+    {"step": 1, "role": "classifier", "type": "llm_call"},
+    {"step": 2, "role": "planner", "type": "llm_call"},
+    {"step": 3, "role": "fixer", "type": "tool_call", "tool": "run_tests", "exit_code": 1, "error": "hidden test still failing after patch"}
+  ]
+}

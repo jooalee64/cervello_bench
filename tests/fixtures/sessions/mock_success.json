@@ -1,0 +1,10 @@
+{
+  "mock": true,
+  "session_id": "mock-success",
+  "events": [
+    {"step": 1, "role": "classifier", "type": "llm_call", "status": "ok"},
+    {"step": 2, "role": "planner", "type": "llm_call", "status": "ok"},
+    {"step": 3, "role": "fixer", "type": "tool_call", "tool": "apply_patch", "status": "ok"},
+    {"step": 4, "role": "reviewer", "type": "llm_call", "status": "ok"}
+  ]
+}

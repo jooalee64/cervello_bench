@@ -1,0 +1,88 @@
+[
+  {
+    "session_id": "mock-fail-execute",
+    "stages": {
+      "triage": "ok",
+      "plan": "ok",
+      "execute": "failed",
+      "review": "not_reached"
+    },
+    "first_failure": {
+      "stage": "execute",
+      "step": 3,
+      "reason": "hidden test still failing after patch"
+    }
+  },
+  {
+    "session_id": "mock-fail-plan",
+    "stages": {
+      "triage": "ok",
+      "plan": "failed",
+      "execute": "not_reached",
+      "review": "not_reached"
+    },
+    "first_failure": {
+      "stage": "plan",
+      "step": 2,
+      "reason": "plan omitted the failing test"
+    }
+  },
+  {
+    "session_id": "mock-fail-review",
+    "stages": {
+      "triage": "ok",
+      "plan": "ok",
+      "execute": "ok",
+      "review": "failed"
+    },
+    "first_failure": {
+      "stage": "review",
+      "step": 4,
+      "reason": "review requested changes"
+    }
+  },
+  {
+    "session_id": "mock-fail-triage",
+    "stages": {
+      "triage": "failed",
+      "plan": "not_reached",
+      "execute": "not_reached",
+      "review": "not_reached"
+    },
+    "first_failure": {
+      "stage": "triage",
+      "step": 1,
+      "reason": "could not classify the ticket"
+    }
+  },
+  {
+    "session_id": "fake-example-py-0001",
+    "stages": {
+      "triage": "ok",
+      "plan": "ok",
+      "execute": "ok",
+      "review": "ok"
+    },
+    "first_failure": null
+  },
+  {
+    "session_id": "mock-skipped-plan",
+    "stages": {
+      "triage": "ok",
+      "plan": "skipped",
+      "execute": "ok",
+      "review": "ok"
+    },
+    "first_failure": null
+  },
+  {
+    "session_id": "mock-success",
+    "stages": {
+      "triage": "ok",
+      "plan": "ok",
+      "execute": "ok",
+      "review": "ok"
+    },
+    "first_failure": null
+  }
+]
