@@ -1,0 +1,39 @@
+{
+  "task": "task4_python_review",
+  "status": "completed",
+  "human_review": "pending_human_review",
+  "hooman_approved": false,
+  "target_model": "gemini-3.5-flash-lite",
+  "cutoff": "after 2026-03-31",
+  "requested_cases": 20,
+  "validated_cases": 20,
+  "fabricated_cases": 0,
+  "schema": "eval_case.v1",
+  "format": "case.toml + pre/ + change/",
+  "verify_directory_present": false,
+  "dataset": "reports/task4_python_review/cases",
+  "provenance": "reports/task4_python_review/provenance.json",
+  "repos": {
+    "django/django": 10,
+    "pandas-dev/pandas": 3,
+    "pydantic/pydantic": 2,
+    "sqlalchemy/sqlalchemy": 2,
+    "numpy/numpy": 1,
+    "pallets/click": 1,
+    "pytest-dev/pytest": 1
+  },
+  "truth_items": 21,
+  "categories": {
+    "logic": 7,
+    "api_contract": 7,
+    "error_handling": 4,
+    "integration": 2,
+    "concurrency": 1
+  },
+  "validation": {
+    "cervello_eval_validate": "20 ok, 0 failed",
+    "github_commit_urls_http_200": 20,
+    "all_commits_after_cutoff": true
+  },
+  "commit_or_push": false
+}

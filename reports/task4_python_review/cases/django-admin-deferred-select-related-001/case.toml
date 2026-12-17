@@ -1,0 +1,13 @@
+id = "django-admin-deferred-select-related-001"
+split = "heldout"
+family = "django"
+source = "historical"
+source_url = "https://github.com/django/django/commit/0c634de4e6950ec6fb83ab420b4af9c645b28acd"
+notes = "pending_human_review. Django later recorded this as Regression in 0c634de4e6950ec6fb83ab420b4af9c645b28acd."
+
+[[truth]]
+path = "django/contrib/admin/views/main.py"
+start_line = 531
+end_line = 533
+category = "logic"
+description = "When list_select_related is False, ChangeList now select_related()s every related list_display field. Deferred foreign keys are joined immediately, so defer() on the changelist queryset is ignored and can reintroduce extra queries or wrong loaded state."

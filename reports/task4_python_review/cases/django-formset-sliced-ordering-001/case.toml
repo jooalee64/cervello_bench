@@ -1,0 +1,13 @@
+id = "django-formset-sliced-ordering-001"
+split = "heldout"
+family = "django"
+source = "historical"
+source_url = "https://github.com/django/django/commit/856c915326768962806705ca7733e4abbb8f794f"
+notes = "pending_human_review. Django later recorded this as Regression in 856c915326768962806705ca7733e4abbb8f794f."
+
+[[truth]]
+path = "django/forms/models.py"
+start_line = 779
+end_line = 781
+category = "logic"
+description = "BaseModelFormSet.get_queryset() reorders every queryset that is not totally ordered, including sliced querysets. Calling order_by() on a sliced queryset changes or errors the slice, so formset ordering is no longer preserved."

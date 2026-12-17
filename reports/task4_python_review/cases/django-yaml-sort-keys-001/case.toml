@@ -1,0 +1,13 @@
+id = "django-yaml-sort-keys-001"
+split = "heldout"
+family = "django"
+source = "historical"
+source_url = "https://github.com/django/django/commit/7142667340f78403cbbcaa8f33703c494282b7b7"
+notes = "pending_human_review. Django later recorded this as Regression in 7142667340f78403cbbcaa8f33703c494282b7b7."
+
+[[truth]]
+path = "django/core/serializers/pyyaml.py"
+start_line = 59
+end_line = 64
+category = "api_contract"
+description = "yaml.dump() is called with an explicit sort_keys=False and **self.options. If the caller also passes sort_keys in serializer options, dump() receives the keyword twice and crashes."

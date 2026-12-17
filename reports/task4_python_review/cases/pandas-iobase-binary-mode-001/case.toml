@@ -1,0 +1,13 @@
+id = "pandas-iobase-binary-mode-001"
+split = "heldout"
+family = "pandas"
+source = "historical"
+source_url = "https://github.com/pandas-dev/pandas/commit/bc7c68a44b71b85991949c0cafe671d3858b6395"
+notes = "pending_human_review. pandas #66914 later caused the urllib3 closed-file regression documented in #71883/#71983."
+
+[[truth]]
+path = "pandas/io/common.py"
+start_line = 1266
+end_line = 1269
+category = "integration"
+description = "_is_binary_mode() treats every IOBase handle without a mode as binary. urllib3/requests raw streams are IOBase objects that close themselves at EOF, so get_handle wraps them in TextIOWrapper and later reads raise I/O operation on closed file."
