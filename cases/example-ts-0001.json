@@ -1,0 +1,11 @@
+{
+  "case_id": "example-ts-0001",
+  "repo": "PLACEHOLDER/replace-with-real-repo",
+  "base_sha": "0000000",
+  "bug_report": "Date picker shows previous day for users west of UTC.",
+  "language": "typescript",
+  "labels": [
+    "example"
+  ],
+  "expected_files": []
+}
