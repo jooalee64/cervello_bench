@@ -1,0 +1,7 @@
+{
+  "mock": true,
+  "session_id": "mock-fail-triage",
+  "events": [
+    {"step": 1, "role": "classifier", "type": "error", "error": "could not classify the ticket"}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "run_id": "hook2-unmerged",
+  "events": [
+    {"step": 1, "role": "classifier", "type": "llm_call", "started_at": "2026-01-01T00:00:10Z", "ended_at": "2026-01-01T00:00:15Z"},
+    {"step": 2, "role": "planner", "type": "llm_call", "started_at": "2026-01-01T00:00:20Z", "ended_at": "2026-01-01T00:00:25Z"},
+    {"step": 3, "role": "fixer", "type": "llm_call", "started_at": "2026-01-01T00:00:30Z", "ended_at": "2026-01-01T00:00:35Z"},
+    {"step": 4, "role": "reviewer", "type": "llm_call", "started_at": "2026-01-01T00:00:40Z", "ended_at": "2026-01-01T00:00:45Z"}
+  ],
+  "outcome": {"pr_opened": true, "merged": false, "revision_rounds": 1}
+}
