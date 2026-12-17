@@ -1,0 +1,7 @@
+{
+  "run_id": "hook2-unlabeled-mock-fields",
+  "events": [
+    {"step": 1, "role": "classifier", "type": "llm_call", "status": "failed", "reason": "should not be treated as production"}
+  ],
+  "outcome": {"pr_opened": false, "merged": false, "revision_rounds": 0}
+}

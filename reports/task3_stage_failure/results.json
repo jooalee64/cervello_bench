@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "production_audit_events_available": false,
+  "sessions": [
+    {
+      "schema_version": 1,
+      "source": "hook2",
+      "session_id": "hook2-unlabeled-mock-fields",
+      "verdict": "insufficient_evidence",
+      "stages": {
+        "triage": "unknown",
+        "plan": "unknown",
+        "execute": "unknown",
+        "review": "unknown"
+      },
+      "first_failure": null,
+      "notes": [
+        "mock-only fields appeared without mock: true; they are not treated as production evidence"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "source": "hook2",
+      "session_id": "hook2-success",
+      "verdict": "success",
+      "stages": {
+        "triage": "ok",
+        "plan": "ok",
+        "execute": "ok",
+        "review": "ok"
+      },
+      "first_failure": null,
+      "notes": [
+        "Hook-2 events have no documented failure fields. Stage failure is not inferred from missing markers or from outcome.merged."
+      ]
+    },
+    {
+      "schema_version": 1,
+      "source": "hook2",
+      "session_id": "hook2-unmerged",
+      "verdict": "success",
+      "stages": {
+        "triage": "ok",
+        "plan": "ok",
+        "execute": "ok",
+        "review": "ok"
+      },
+      "first_failure": null,
+      "notes": [
+        "Hook-2 events have no documented failure fields. Stage failure is not inferred from missing markers or from outcome.merged."
+      ]
+    },
+    {
+      "schema_version": 1,
+      "source": "mock",
+      "session_id": "mock-conflict",
+      "verdict": "insufficient_evidence",
+      "stages": {
+        "triage": "unknown",
+        "plan": "unknown",
+        "execute": "unknown",
+        "review": "unknown"
+      },
+      "first_failure": null,
+      "notes": [
+        "conflicting duplicate events share step 2"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "source": "mock",
+      "session_id": "mock-duplicate",
+      "verdict": "success",
+      "stages": {
+        "triage": "ok",
+        "plan": "ok",
+        "execute": "ok",
+        "review": "ok"
+      },
+      "first_failure": null,
+      "notes": [
+        "Fixture is labeled mock: true. Failure markers are mock-only, not production hook-2 fields."
+      ]
+    },
+    {
+      "schema_version": 1,
+      "source": "mock",
+      "session_id": "mock-fail-execute",
+      "verdict": "failed",
+      "stages": {
+        "triage": "ok",
+        "plan": "ok",
+        "execute": "failed",
+        "review": "not_reached"
+      },
+      "first_failure": {
+        "stage": "execute",
+        "step": 3,
+        "evidence": "mock-only error",
+        "reason": "hidden test still failing after patch"
+      },
+      "notes": [
+        "Fixture is labeled mock: true. Failure markers are mock-only, not production hook-2 fields."
+      ]
+    },
+    {
+      "schema_version": 1,
+      "source": "mock",
+      "session_id": "mock-fail-plan",
+      "verdict": "failed",
+      "stages": {
+        "triage": "ok",
+        "plan": "failed",
+        "execute": "not_reached",
+        "review": "not_reached"
+      },
+      "first_failure": {
+        "stage": "plan",
+        "step": 2,
+        "evidence": "mock-only status",
+        "reason": "plan omitted the failing test"
+      },
+      "notes": [
+        "Fixture is labeled mock: true. Failure markers are mock-only, not production hook-2 fields."
+      ]
+    },
+    {
+      "schema_version": 1,
+      "source": "mock",
+      "session_id": "mock-fail-review",
+      "verdict": "failed",
+      "stages": {
+        "triage": "ok",
+        "plan": "ok",
+        "execute": "ok",
+        "review": "failed"
+      },
+      "first_failure": {
+        "stage": "review",
+        "step": 4,
+        "evidence": "mock-only status",
+        "reason": "review requested changes"
+      },
+      "notes": [
+        "Fixture is labeled mock: true. Failure markers are mock-only, not production hook-2 fields."
+      ]
+    },
+    {
+      "schema_version": 1,
+      "source": "mock",
+      "session_id": "mock-fail-triage",
+      "verdict": "failed",
+      "stages": {
+        "triage": "failed",
+        "plan": "not_reached",
+        "execute": "not_reached",
+        "review": "not_reached"
+      },
+      "first_failure": {
+        "stage": "triage",
+        "step": 1,
+        "evidence": "mock-only error",
+        "reason": "could not classify the ticket"
+      },
+      "notes": [
+        "Fixture is labeled mock: true. Failure markers are mock-only, not production hook-2 fields."
+      ]
+    },
+    {
+      "schema_version": 1,
+      "source": "mock",
+      "session_id": "mock-retry-failed",
+      "verdict": "failed",
+      "stages": {
+        "triage": "ok",
+        "plan": "ok",
+        "execute": "failed",
+        "review": "not_reached"
+      },
+      "first_failure": {
+        "stage": "execute",
+        "step": 4,
+        "evidence": "mock-only status",
+        "reason": "tests failed on retry"
+      },
+      "notes": [
+        "Fixture is labeled mock: true. Failure markers are mock-only, not production hook-2 fields."
+      ]
+    },
+    {
+      "schema_version": 1,
+      "source": "mock",
+      "session_id": "mock-retry-recovered",
+      "verdict": "success",
+      "stages": {
+        "triage": "ok",
+        "plan": "ok",
+        "execute": "ok",
+        "review": "ok"
+      },
+      "first_failure": null,
+      "notes": [
+        "Fixture is labeled mock: true. Failure markers are mock-only, not production hook-2 fields.",
+        "execute failed and later recovered; retry is not the first unrecovered failure"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "source": "mock",
+      "session_id": "mock-skipped-plan",
+      "verdict": "success",
+      "stages": {
+        "triage": "ok",
+        "plan": "skipped",
+        "execute": "ok",
+        "review": "ok"
+      },
+      "first_failure": null,
+      "notes": [
+        "Fixture is labeled mock: true. Failure markers are mock-only, not production hook-2 fields."
+      ]
+    },
+    {
+      "schema_version": 1,
+      "source": "mock",
+      "session_id": "mock-success",
+      "verdict": "success",
+      "stages": {
+        "triage": "ok",
+        "plan": "ok",
+        "execute": "ok",
+        "review": "ok"
+      },
+      "first_failure": null,
+      "notes": [
+        "Fixture is labeled mock: true. Failure markers are mock-only, not production hook-2 fields."
+      ]
+    },
+    {
+      "schema_version": 1,
+      "source": "review_report",
+      "session_id": "review-failed-1",
+      "verdict": "failed",
+      "stages": {
+        "triage": "unknown",
+        "plan": "unknown",
+        "execute": "unknown",
+        "review": "failed"
+      },
+      "first_failure": {
+        "stage": "review",
+        "step": null,
+        "evidence": "review state",
+        "reason": "provider returned HTTP 400"
+      },
+      "notes": [
+        "CLI review reports describe the review engine only. Triage, plan and execute are unknown because those stages are not in this contract."
+      ]
+    },
+    {
+      "schema_version": 1,
+      "source": "server_session",
+      "session_id": "ses_3",
+      "verdict": "insufficient_evidence",
+      "stages": {
+        "triage": "unknown",
+        "plan": "unknown",
+        "execute": "unknown",
+        "review": "unknown"
+      },
+      "first_failure": null,
+      "notes": [
+        "session failed with no documented stage on failure.step"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "source": "server_session",
+      "session_id": "ses_2",
+      "verdict": "insufficient_evidence",
+      "stages": {
+        "triage": "unknown",
+        "plan": "unknown",
+        "execute": "unknown",
+        "review": "unknown"
+      },
+      "first_failure": null,
+      "notes": [
+        "failure.step 'push' is not a documented triage/plan/execute/review stage"
+      ]
+    }
+  ]
+}

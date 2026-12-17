@@ -1,0 +1,93 @@
+{
+  "task": "task3_stage_failure",
+  "phase": 4,
+  "status": "completed",
+  "production_audit_events_available": false,
+  "validation_scope": "mock_and_documented_shaped_fixtures_only",
+  "repository_integrity": {
+    "changes_inside_cervello_bench": true,
+    "cervello_cli_modified": false,
+    "main_cervello_server_repo_present": false,
+    "secrets_found": false,
+    "unrelated_untracked_reports": [
+      "reports/task2_eval_noise/",
+      "reports/task3_stage_report/"
+    ]
+  },
+  "tests": {
+    "ruff_check": {
+      "command": ".venv/bin/ruff check .",
+      "result": "All checks passed!"
+    },
+    "unit": {
+      "command": ".venv/bin/pytest -q tests/test_stages.py -rs",
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0
+    },
+    "full_suite": {
+      "command": ".venv/bin/pytest -q -rs",
+      "passed": 50,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "scenarios": {
+    "A_all_stages_succeed": {"result": "pass", "session_id": "mock-success", "first_failure": null},
+    "B_triage_fails": {"result": "pass", "session_id": "mock-fail-triage", "first_failure": "triage"},
+    "C_plan_fails": {"result": "pass", "session_id": "mock-fail-plan", "first_failure": "plan"},
+    "D_execute_fails": {"result": "pass", "session_id": "mock-fail-execute", "first_failure": "execute"},
+    "E_review_fails": {"result": "pass", "session_id": "mock-fail-review", "first_failure": "review"},
+    "F_retry_succeeds": {
+      "result": "pass",
+      "session_id": "mock-retry-recovered",
+      "first_failure": null,
+      "execute": "ok",
+      "retry_history": "recovery note present; full attempt list not emitted"
+    },
+    "G_retry_fails": {"result": "pass", "session_id": "mock-retry-failed", "first_failure": "execute"},
+    "H_missing_or_skipped": {
+      "result": "pass",
+      "skipped_plan": "skipped",
+      "empty_events": "insufficient_evidence"
+    },
+    "I_duplicates_and_order": {
+      "result": "pass",
+      "identical_duplicates": "collapsed",
+      "conflicting_duplicates": "insufficient_evidence",
+      "out_of_order_with_step": "sorted_by_step",
+      "ambiguous_order": "insufficient_evidence"
+    }
+  },
+  "outputs": {
+    "fixture_files": 16,
+    "sessions_reported": 16,
+    "sessions_excluded": 0,
+    "verdict_counts": {
+      "success": 6,
+      "failed": 6,
+      "insufficient_evidence": 4
+    },
+    "verdict_percentages": {
+      "success": 37.5,
+      "failed": 37.5,
+      "insufficient_evidence": 25.0
+    },
+    "analyzer_emits_percentages": false,
+    "unknown_or_unclassified_sessions": [
+      "hook2-unlabeled-mock-fields",
+      "mock-conflict",
+      "review-failed-1",
+      "ses_2",
+      "ses_3"
+    ]
+  },
+  "limitations": [
+    "No real Cervello production audit events were available.",
+    "Hook 2 is still a proposed contract.",
+    "Mock-only failure fields are accepted only when mock is true.",
+    "Analyzer JSON/markdown do not include percentage fields.",
+    "Successful retry history is a note, not a full attempt list.",
+    "Cervello MCP review was unavailable."
+  ]
+}

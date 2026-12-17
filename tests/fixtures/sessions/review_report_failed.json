@@ -1,0 +1,11 @@
+{
+  "review_id": "review-failed-1",
+  "state": "failed",
+  "error": "provider returned HTTP 400",
+  "transitions": [
+    {"state": "queued", "at": "2026-12-08T18:15:22Z", "note": null},
+    {"state": "snapshotted", "at": "2026-12-08T18:15:23Z", "note": "1 changed, 0 excluded"},
+    {"state": "analyzing", "at": "2026-12-08T18:15:24Z", "note": "strategy B"},
+    {"state": "failed", "at": "2026-12-08T18:15:25Z", "note": "provider returned HTTP 400"}
+  ]
+}

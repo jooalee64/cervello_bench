@@ -44,6 +44,7 @@ cervello_bench/
   scoring.py      resolve, revision, cost-per-merged-PR, gate check
   runner.py       run a suite of cases, collect results
   report.py       markdown + JSON (leaderboard) output
+  stages.py       stage status + first failure from session audit events
   cli.py          `cervello-bench run|report|gate`
 cases/            golden set, one JSON file per case
 docs/             plan, hook contracts, metric definitions
@@ -57,6 +58,7 @@ pip install -e ".[dev]"
 pytest
 cervello-bench run --suite cases/ --client fake --out results/
 cervello-bench report results/latest.json
+python scripts/stage_report.py tests/fixtures/sessions --out reports/task3_stage_failure
 ```
 
 ## Rules
