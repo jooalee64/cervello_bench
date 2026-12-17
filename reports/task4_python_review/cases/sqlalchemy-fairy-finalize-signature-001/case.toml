@@ -1,0 +1,13 @@
+id = "sqlalchemy-fairy-finalize-signature-001"
+split = "heldout"
+family = "sqlalchemy"
+source = "historical"
+source_url = "https://github.com/sqlalchemy/sqlalchemy/commit/79037d05d74208ee3067790e43c61e9e5addb8b5"
+notes = "pending_human_review. SQLAlchemy reverted this same-day change because GitHub Actions failed with that TypeError."
+
+[[truth]]
+path = "lib/sqlalchemy/pool/base.py"
+start_line = 1229
+end_line = 1237
+category = "error_handling"
+description = "The fairy finalizer now calls _finalize_fairy with a changed argument list. Existing call sites that still pass the old weakref argument raise TypeError: _finalize_fairy() got multiple values for argument 'transaction_was_reset' when C extensions are built."

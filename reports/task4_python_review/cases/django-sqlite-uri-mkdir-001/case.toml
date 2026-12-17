@@ -1,0 +1,13 @@
+id = "django-sqlite-uri-mkdir-001"
+split = "heldout"
+family = "django"
+source = "historical"
+source_url = "https://github.com/django/django/commit/2f7f30c320b6517d31fb8852db1875ad3a6a774f"
+notes = "pending_human_review. Django later recorded this as Regression in 2f7f30c320b6517d31fb8852db1875ad3a6a774f."
+
+[[truth]]
+path = "django/db/backends/sqlite3/base.py"
+start_line = 206
+end_line = 210
+category = "logic"
+description = "get_new_connection() treats every non-memory database name as a filesystem path and creates parent directories. A SQLite URI such as file:name?mode=memory is not a path, so the backend creates directories for URI names."

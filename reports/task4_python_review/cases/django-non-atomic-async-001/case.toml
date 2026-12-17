@@ -1,0 +1,13 @@
+id = "django-non-atomic-async-001"
+split = "heldout"
+family = "django"
+source = "historical"
+source_url = "https://github.com/django/django/commit/bdbda29c3e126754c3ae04ceb5c5d35d49aae01c"
+notes = "pending_human_review. Django later recorded this as Regression in bdbda29c3e126754c3ae04ceb5c5d35d49aae01c."
+
+[[truth]]
+path = "django/db/transaction.py"
+start_line = 345
+end_line = 347
+category = "api_contract"
+description = "_non_atomic_requests() always wraps the view in a synchronous wrapper. An async view is no longer recognized as a coroutine function, so @non_atomic_requests stops working for async views."

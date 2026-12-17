@@ -1,0 +1,13 @@
+id = "pandas-nullable-setitem-raise-001"
+split = "heldout"
+family = "pandas"
+source = "historical"
+source_url = "https://github.com/pandas-dev/pandas/commit/152c59dfd069fa8beb9b2ad04452bd200682de8a"
+notes = "pending_human_review. pandas #68943 later reverted by #68971 after review asked for a deprecation rather than an immediate raise."
+
+[[truth]]
+path = "pandas/core/arrays/masked.py"
+start_line = 425
+end_line = 435
+category = "api_contract"
+description = "Out-of-range integer setitem into a numpy-nullable array now raises immediately. The same validator is shared by fillna/where/mask, so those paths raise instead of keeping the previous wrapped-value behavior or going through a deprecation."
