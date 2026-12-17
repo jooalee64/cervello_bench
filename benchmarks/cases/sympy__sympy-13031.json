@@ -1,0 +1,13 @@
+{
+  "id": "sympy__sympy-13031",
+  "stage": "dogfood",
+  "repo_url": "https://github.com/sympy/sympy",
+  "base_branch": "main",
+  "ticket_title": "Behavior of Matrix hstack and vstack changed in sympy 1.1",
+  "ticket_body": "In sympy 1.0:\n```\nimport sympy as sy\nM1 = sy.Matrix.zeros(0, 0)\nM2 = sy.Matrix.zeros(0, 1)\nM3 = sy.Matrix.zeros(0, 2)\nM4 = sy.Matrix.zeros(0, 3)\nsy.Matrix.hstack(M1, M2, M3, M4).shape\n```\nreturns \n`(0, 6)`\n\nNow, same in sympy 1.1:\n```\nimport sympy as sy\nM1 = sy.Matrix.zeros(0, 0)\nM2 = sy.Matrix.zeros(0, 1)\nM3 = sy.Matrix.zeros(0, 2)\nM4 = sy.Matrix.zeros(0, 3)\nsy.Matrix.hstack(M1, M2, M3, M4).shape\n```\nreturns\n`(0, 3)\n`\nwhereas:\n```\nimport sympy as sy\nM1 = sy.Matrix.zeros(1, 0)\nM2 = sy.Matrix.zeros(1, 1)\nM3 = sy.Matrix.zeros(1, 2)\nM4 = sy.Matrix.zeros(1, 3)\nsy.Matrix.hstack(M1, M2, M3, M4).shape\n```\nreturns\n`(1, 6)\n`",
+  "truth_files": [
+    "sympy/matrices/sparse.py"
+  ],
+  "hidden_test_cmd": "PYTHONWARNINGS='ignore::UserWarning,ignore::SyntaxWarning' bin/test -C --verbose sympy/matrices/tests/test_sparse.py",
+  "pinned_sha": "2dfa7457f20ee187fbb09b5b6a1631da4458388c"
+}
