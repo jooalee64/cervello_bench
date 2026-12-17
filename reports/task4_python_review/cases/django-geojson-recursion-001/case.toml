@@ -1,0 +1,13 @@
+id = "django-geojson-recursion-001"
+split = "heldout"
+family = "django"
+source = "historical"
+source_url = "https://github.com/django/django/commit/ecb2b77b49890d6b2120f73fb3d7eb7ac7650143"
+notes = "pending_human_review. Django later recorded this as Regression in ecb2b77b49890d6b2120f73fb3d7eb7ac7650143."
+
+[[truth]]
+path = "django/contrib/gis/gdal/geojson.py"
+start_line = 44
+end_line = 45
+category = "error_handling"
+description = "ExternalCRSBlocker.check() calls json.loads() with no RecursionError handler. Deeply nested GeoJSON raises RecursionError instead of ValueError, so form fields cannot turn the failure into ValidationError."

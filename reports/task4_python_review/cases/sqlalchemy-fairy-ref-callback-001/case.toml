@@ -1,0 +1,13 @@
+id = "sqlalchemy-fairy-ref-callback-001"
+split = "heldout"
+family = "sqlalchemy"
+source = "historical"
+source_url = "https://github.com/sqlalchemy/sqlalchemy/commit/3c7476cfd650e579fb28a9d769c5677503d675ac"
+notes = "pending_human_review. SQLAlchemy issue #13738 and fix a0818447 document the Python 3.15 pool leak."
+
+[[truth]]
+path = "lib/sqlalchemy/pool/base.py"
+start_line = 723
+end_line = 725
+category = "concurrency"
+description = "fairy_ref is a weakref with no callback. On Python 3.15 the cycle collector clears callback-less weakrefs only after finalizers run, so the fairy finalizer still sees the fairy as alive and never returns the connection to the pool."

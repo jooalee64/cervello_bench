@@ -24,3 +24,5 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
+# Historical review-case snapshots are verbatim upstream files, not bench code.
+exclude = ["reports/task4_python_review/cases"]

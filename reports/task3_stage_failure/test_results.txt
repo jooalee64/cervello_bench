@@ -1,0 +1,13 @@
+$ .venv/bin/ruff check .
+All checks passed!
+
+$ .venv/bin/pytest -q tests/test_stages.py -rs
+......................                                                   [100%]
+22 passed in 0.05s
+
+$ .venv/bin/pytest -q -rs
+..................................................                       [100%]
+50 passed in 0.07s
+
+Skipped: 0
+Failed: 0

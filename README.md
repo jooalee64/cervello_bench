@@ -44,10 +44,11 @@ cervello_bench/
   scoring.py      resolve, revision, cost-per-merged-PR, gate check
   runner.py       run a suite of cases, collect results
   report.py       markdown + JSON (leaderboard) output
+  stages.py       stage status + first failure from session audit events
   cli.py          `cervello-bench run|report|gate`
 cases/            golden set, one JSON file per case
 benchmarks/       SWE-bench Verified ticket cases + gold sidecars
-scripts/          convert_swebench.py, check_gold.py
+scripts/          convert_swebench.py, check_gold.py, stage_report.py
 docs/             plan, hook contracts, metric definitions
 tests/            pytest, runs offline
 ```
@@ -61,6 +62,7 @@ cervello-bench run --suite cases/ --client fake --out results/
 cervello-bench report results/latest.json
 python scripts/convert_swebench.py --download --n 50 --out benchmarks
 python scripts/check_gold.py --cases benchmarks/cases --gold benchmarks/gold --mode docker --prune
+python scripts/stage_report.py tests/fixtures/sessions --out reports/task3_stage_failure
 ```
 
 ## Rules

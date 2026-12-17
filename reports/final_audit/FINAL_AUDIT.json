@@ -1,0 +1,273 @@
+{
+  "audit": "final_completion_audit_tasks_1_to_4",
+  "audited_at": "2026-12-15",
+  "repository": "/Users/jooalee/Desktop/carvello_bench/cervello-bench",
+  "audit_only": true,
+  "source_modified": false,
+  "datasets_regenerated": false,
+  "commit_or_push": false,
+  "all_tasks_complete": false,
+  "executive_summary": "Tasks 1-4 are not all complete. Task 1 is partially_completed because the 50-case conversion exists but real gold-check evidence is missing. Task 2 is blocked because five valid Gemini Free evaluation runs do not exist. Task 3 is completed for mock and documented-shaped fixtures. Task 4 is completed for mining and validation of 20 cases, with Hooman review pending.",
+  "tasks": {
+    "task1": {
+      "name": "SWE-bench Verified conversion",
+      "status": "partially_completed",
+      "acceptance": [
+        {"id": 1, "criterion": "Exactly 50 intended SWE-bench Verified cases", "result": "pass", "evidence": ["benchmarks/subset_ids.txt", "benchmarks/cases/", "HuggingFace princeton-nlp/SWE-bench_Verified test split"]},
+        {"id": 2, "criterion": "Converted into the repository ticket schema", "result": "pass", "evidence": ["benchmarks/cases/django__django-11066.json", "tests/test_swebench_cases.py"]},
+        {"id": 3, "criterion": "Case IDs unique", "result": "pass", "counts": {"case_files": 50, "unique_ids": 50}},
+        {"id": 4, "criterion": "pinned_sha present and correct", "result": "pass", "counts": {"sha40": 50, "verified_base_commit_mismatches": 0}},
+        {"id": 5, "criterion": "Hidden test fails at pinned base revision", "result": "fail", "evidence": ["cervello_bench/goldcheck.py", "tests/test_swebench.py"], "missing": ["results/gold_check.json", ".cache/goldcheck"]},
+        {"id": 6, "criterion": "Hidden test passes with gold patch", "result": "fail", "missing": ["results/gold_check.json"]},
+        {"id": 7, "criterion": "Mocked HTTP tests implemented and passing", "result": "pass", "command": ".venv/bin/pytest -q tests/test_swebench.py tests/test_swebench_cases.py", "output": "17 passed in 0.09s"},
+        {"id": 8, "criterion": "Source references and patches traceable", "result": "pass", "counts": {"patch_mismatches": 0, "test_patch_mismatches": 0}},
+        {"id": 9, "criterion": "No duplicate, invalid, or incomplete conversion artifacts", "result": "pass", "counts": {"missing_required_fields": 0, "gold_leaks": 0, "gold_sidecars_complete": 50}, "note": "Real gold validity of the 50 cases remains unverified."}
+      ],
+      "artifacts": [
+        "cervello_bench/swebench.py",
+        "cervello_bench/goldcheck.py",
+        "scripts/convert_swebench.py",
+        "scripts/check_gold.py",
+        "benchmarks/subset_ids.txt",
+        "benchmarks/cases/",
+        "benchmarks/gold/",
+        "cervello_bench/benchmarks/swebench_verified/",
+        "tests/test_swebench.py",
+        "tests/test_swebench_cases.py"
+      ],
+      "missing_artifacts": ["reports/task1_swebench/", "results/gold_check.json", ".cache/goldcheck"],
+      "counts": {
+        "subset_ids": 50,
+        "ticket_cases": 50,
+        "gold_sidecars": 50,
+        "unique_ids": 50,
+        "unique_pinned_sha": 50,
+        "verified_rows_matched": 50,
+        "pinned_sha_mismatches": 0,
+        "real_gold_check_cases_executed": null
+      },
+      "tests": [
+        {"command": ".venv/bin/ruff check .", "result": "All checks passed!"},
+        {"command": ".venv/bin/pytest -q tests/test_swebench.py tests/test_swebench_cases.py", "result": "17 passed in 0.09s"},
+        {"command": ".venv/bin/pytest -q", "result": "50 passed in 0.09s"}
+      ],
+      "production_vs_mock": "Conversion matched public SWE-bench Verified rows. Gold checking was validated only with scripted mock runners.",
+      "hooman_approved": false,
+      "blockers": ["Real 50-case gold check was not executed", "results/gold_check.json is absent"],
+      "next_action": "Run scripts/check_gold.py on the 50 cases and record fail-at-pin and pass-with-gold results."
+    },
+    "task2": {
+      "name": "Evaluation noise",
+      "status": "blocked",
+      "acceptance": [
+        {"id": 1, "criterion": "Intended dev split used", "result": "fail", "evidence": ["reports/task2_eval_noise/results.json"]},
+        {"id": 2, "criterion": "Requested Gemini Free model/provider used for the evaluation", "result": "fail", "note": "Access diagnostic used gemini / gemini-3.5-flash-lite. The five-repeat evaluation was not run."},
+        {"id": 3, "criterion": "Five independent repetitions completed", "result": "fail", "evidence": ["reports/task2_eval_noise/access_diagnostic.json"]},
+        {"id": 4, "criterion": "All raw run records preserved", "result": "fail", "evidence": ["reports/task2_eval_noise/runs.jsonl"], "counts": {"bytes": 0, "records": 0}},
+        {"id": 5, "criterion": "Same cases and configuration across runs", "result": "fail", "note": "No runs exist to compare."},
+        {"id": 6, "criterion": "Score variability and run-to-run differences calculated", "result": "fail", "evidence": ["reports/task2_eval_noise/statistics.json"], "metrics": {"precision_mean": null, "recall_mean": null, "status": "not_computed"}},
+        {"id": 7, "criterion": "Cost, latency, and other available metrics reported", "result": "fail", "note": "Diagnostic pong tokens are not evaluation metrics."},
+        {"id": 8, "criterion": "API failures, missing data, or incomplete runs documented", "result": "pass", "evidence": ["reports/task2_eval_noise/report.md", "reports/task2_eval_noise/access_diagnostic.md"]},
+        {"id": 9, "criterion": "No alternative or paid models used instead", "result": "pass", "evidence": ["reports/task2_eval_noise/results.json", "reports/task2_eval_noise/access_diagnostic.json"]}
+      ],
+      "artifacts": [
+        "reports/task2_eval_noise/report.md",
+        "reports/task2_eval_noise/results.json",
+        "reports/task2_eval_noise/statistics.json",
+        "reports/task2_eval_noise/runs.jsonl",
+        "reports/task2_eval_noise/test_results.txt",
+        "reports/task2_eval_noise/access_diagnostic.md",
+        "reports/task2_eval_noise/access_diagnostic.json"
+      ],
+      "counts": {
+        "evaluation_executed": false,
+        "n_runs": 0,
+        "runs_jsonl_bytes": 0,
+        "five_repeat_evaluation_executed": false,
+        "gemini_free_access_confirmed": true,
+        "waiting_for_approval": true,
+        "paid_model_used": false,
+        "substituted_provider": false
+      },
+      "metrics": {
+        "precision_mean": null,
+        "precision_sample_std": null,
+        "recall_mean": null,
+        "recall_sample_std": null,
+        "note": "null means not computed; null is not zero"
+      },
+      "stale_artifact_note": "reports/task2_eval_noise/results.json still records GEMINI_API_KEY unset. Later access_diagnostic.json records access confirmed and five-repeat evaluation not executed.",
+      "production_vs_mock": "No production or mock evaluation runs were executed. Access diagnostic only.",
+      "hooman_approved": false,
+      "blockers": [
+        "Five valid Gemini Free runs do not exist",
+        "Production dev split / verify suite missing",
+        "cervello-eval --repeats not installed",
+        "Matching and precision/recall rules not found",
+        "Five-repeat run still waiting for approval"
+      ],
+      "next_action": "Hooman decides the eval suite and authorizes five gemini-3.5-flash-lite repeats. Do not treat the API key check as a completed baseline."
+    },
+    "task3": {
+      "name": "Stage-level failure analysis",
+      "status": "completed",
+      "validation_scope": "mock_and_documented_shaped_fixtures_only",
+      "acceptance": [
+        {"id": 1, "criterion": "Analyzer uses the approved Phase 2 design", "result": "pass", "evidence": ["cervello_bench/stages.py"]},
+        {"id": 2, "criterion": "Uses verified event fields rather than invented production schema", "result": "pass", "evidence": ["cervello_bench/stages.py", "docs/hooks.md"]},
+        {"id": 3, "criterion": "Triage, Plan, Execute, and Review represented", "result": "pass", "evidence": ["reports/task3_stage_failure/report.md"]},
+        {"id": 4, "criterion": "First failed stage identified correctly", "result": "pass", "evidence": ["reports/task3_stage_failure/verification.json"]},
+        {"id": 5, "criterion": "Retries, duplicates, missing events, skipped stages, ambiguous histories", "result": "pass", "evidence": ["tests/test_stages.py", "reports/task3_stage_failure/verification.json"]},
+        {"id": 6, "criterion": "Mock sessions and automated tests available", "result": "pass", "counts": {"fixtures": 16, "stage_tests": 22}},
+        {"id": 7, "criterion": "Tests actually executed and passed", "result": "pass", "commands": [".venv/bin/pytest -q tests/test_stages.py", ".venv/bin/pytest -q", ".venv/bin/ruff check ."]},
+        {"id": 8, "criterion": "Production and mock results clearly distinguished", "result": "pass", "evidence": ["reports/task3_stage_failure/results.json", "reports/task3_stage_failure/summary.md"]},
+        {"id": 9, "criterion": "JSON and Markdown reports generated", "result": "pass", "evidence": ["reports/task3_stage_failure/results.json", "reports/task3_stage_failure/report.md"]}
+      ],
+      "artifacts": [
+        "cervello_bench/stages.py",
+        "scripts/stage_report.py",
+        "tests/test_stages.py",
+        "tests/fixtures/sessions/",
+        "reports/task3_stage_failure/report.md",
+        "reports/task3_stage_failure/results.json",
+        "reports/task3_stage_failure/test_results.txt",
+        "reports/task3_stage_failure/verification.md",
+        "reports/task3_stage_failure/verification.json",
+        "reports/task3_stage_failure/summary.md"
+      ],
+      "counts": {
+        "fixtures": 16,
+        "sessions_reported": 16,
+        "sessions_excluded": 0,
+        "success": 6,
+        "failed": 6,
+        "insufficient_evidence": 4,
+        "stage_tests_passed": 22,
+        "full_suite_passed": 50
+      },
+      "tests": [
+        {"command": ".venv/bin/ruff check .", "result": "All checks passed!"},
+        {"command": ".venv/bin/pytest -q tests/test_stages.py", "result": "22 passed in 0.02s"},
+        {"command": ".venv/bin/pytest -q", "result": "50 passed in 0.09s"}
+      ],
+      "production_vs_mock": "production_audit_events_available is false. Results are mock/fixture-only.",
+      "hooman_approved": false,
+      "blockers": [],
+      "limitations": [
+        "No production Cervello audit events",
+        "Hook 2 still proposed",
+        "Retry history is a note, not a full attempt list"
+      ],
+      "next_action": "Hooman can review mock-scope results. Production validation needs a real audit-event export or landed Hook 2 schema."
+    },
+    "task4": {
+      "name": "Python review cases",
+      "status": "completed",
+      "human_review": "pending_human_review",
+      "acceptance": [
+        {"id": 1, "criterion": "20 actual candidate cases", "result": "pass", "counts": {"case_dirs": 20, "provenance_records": 20}},
+        {"id": 2, "criterion": "Based on real public Python code changes", "result": "pass", "repos": {"django/django": 10, "pandas-dev/pandas": 3, "pydantic/pydantic": 2, "sqlalchemy/sqlalchemy": 2, "numpy/numpy": 1, "pallets/click": 1, "pytest-dev/pytest": 1}},
+        {"id": 3, "criterion": "Target model and knowledge cutoff documented", "result": "pass", "target_model": "gemini-3.5-flash-lite", "cutoff": "after 2026-03-31"},
+        {"id": 4, "criterion": "Cases newer than confirmed cutoff", "result": "pass", "counts": {"cutoff_ok": 20}},
+        {"id": 5, "criterion": "PRs, commits, dates, and source URLs verifiable", "result": "pass", "counts": {"url_http_200": 20, "cases_with_pr_url": 8, "cases_without_pr_url": 12}, "note": "12 cases are commit-documented; 10 of those are Django."},
+        {"id": 6, "criterion": "Actionable expected finding", "result": "pass", "counts": {"truth_items": 21, "empty_truth": 0}},
+        {"id": 7, "criterion": "Answer keys supported by source evidence", "result": "pass", "evidence": ["reports/task4_python_review/answer_keys.md", "reports/task4_python_review/provenance.json"]},
+        {"id": 8, "criterion": "Reverted commits and follow-up fixes represented where available", "result": "pass", "counts": {"follow_up_present": 20}},
+        {"id": 9, "criterion": "Follow existing verify/ schema", "result": "pass", "note": "verify/ is absent. Cases use eval_case.v1 case.toml + pre/ + change/.", "command": "cervello eval validate reports/task4_python_review/cases", "output": "20 ok, 0 failed"},
+        {"id": 10, "criterion": "Duplicate and invalid cases removed", "result": "pass", "counts": {"unique_ids": 20, "unique_shas": 20, "unique_urls": 20}},
+        {"id": 11, "criterion": "Hooman approval status accurately represented", "result": "pass", "hooman_approved": false, "pending_human_review": 20}
+      ],
+      "artifacts": [
+        "reports/task4_python_review/cases/",
+        "reports/task4_python_review/provenance.json",
+        "reports/task4_python_review/answer_keys.md",
+        "reports/task4_python_review/rejected.md",
+        "reports/task4_python_review/hooman_checklist.md",
+        "reports/task4_python_review/report.md",
+        "reports/task4_python_review/results.json",
+        "reports/task4_python_review/validation.json"
+      ],
+      "counts": {
+        "cases": 20,
+        "truth_items": 21,
+        "validate_ok": 20,
+        "validate_failed": 0,
+        "url_ok": 20,
+        "cutoff_ok": 20,
+        "hooman_approved": 0,
+        "pending_human_review": 20,
+        "cases_with_pr_url": 8
+      },
+      "tests": [
+        {"command": "cervello eval validate reports/task4_python_review/cases", "result": "20 ok, 0 failed"}
+      ],
+      "production_vs_mock": "Cases are real public GitHub commits. Schema validation is local cervello eval validate.",
+      "hooman_approved": false,
+      "blockers": [],
+      "limitations": [
+        "Hooman review pending",
+        "verify/ directory absent",
+        "pre/ is a partial parent checkout",
+        "12/20 cases have no PR URL",
+        "Django is 10/20"
+      ],
+      "next_action": "Hooman reviews each case with hooman_checklist.md and approves or rejects. Do not mark approved without that review."
+    }
+  },
+  "final_table": [
+    {
+      "task": "1 SWE-bench Verified conversion",
+      "status": "partially_completed",
+      "deliverables": "50 ticket cases, 50 gold sidecars, converter, checker, mocked tests",
+      "validation": "Schema/SHA/source match and 17 unit tests passed. Real gold check missing.",
+      "blockers": "No results/gold_check.json; no reports/task1_swebench/",
+      "next_action": "Run the 50-case gold checker and record fail-then-pass results"
+    },
+    {
+      "task": "2 Evaluation noise",
+      "status": "blocked",
+      "deliverables": "Diagnostic and blocked-run reports only; empty runs.jsonl",
+      "validation": "Access diagnostic succeeded. Five eval runs do not exist. Metrics are null.",
+      "blockers": "No five valid runs; missing production dev suite; no --repeats; waiting for approval",
+      "next_action": "Hooman decides suite and authorizes five Gemini Free repeats"
+    },
+    {
+      "task": "3 Stage-level failure analysis",
+      "status": "completed",
+      "deliverables": "Analyzer, 16 fixtures, JSON/Markdown reports, 22 tests",
+      "validation": "ruff passed; 22 stage tests and 50 suite tests passed; scenarios A-I recorded",
+      "blockers": "Production audit events unavailable",
+      "next_action": "Hooman review of mock-scope results; production validation later"
+    },
+    {
+      "task": "4 Python review cases",
+      "status": "completed",
+      "deliverables": "20 eval_case.v1 cases, provenance, answer keys, checklist",
+      "validation": "validate 20/20; URLs 200; dates after cutoff; 0 approved",
+      "blockers": "Hooman review pending; verify/ absent; 12 cases lack PR URLs",
+      "next_action": "Hooman reviews and approves or rejects each case"
+    }
+  ],
+  "closing_answers": {
+    "tasks_1_to_4_complete": false,
+    "ready_for_hooman_review": ["task3", "task4"],
+    "still_require_implementation_or_validation": ["task1", "task2"],
+    "hooman_decisions_needed": [
+      "Approve or reject each of the 20 Task 4 cases",
+      "Decide whether Task 2 may use payments-idempotency-001 or must wait for the production dev/verify suite",
+      "Authorize five Gemini Free repeats on gemini-3.5-flash-lite after that suite decision",
+      "Provide cervello-eval or confirm five repeated cervello eval run --case invocations",
+      "Provide existing baseline runs if they should be reused",
+      "Provide production audit-event samples or landed Hook 2 schema if Task 3 must be validated on real sessions",
+      "Confirm whether Task 1 gold-check must use Docker SWE-bench images for all 50 cases",
+      "Confirm whether Gemini model-card domain cutoff exceptions should exclude any Task 4 case"
+    ]
+  },
+  "audit_commands": [
+    {"command": ".venv/bin/ruff check .", "result": "All checks passed!"},
+    {"command": ".venv/bin/pytest -q tests/test_swebench.py tests/test_swebench_cases.py", "result": "17 passed in 0.09s"},
+    {"command": ".venv/bin/pytest -q tests/test_stages.py", "result": "22 passed in 0.02s"},
+    {"command": ".venv/bin/pytest -q", "result": "50 passed in 0.09s"},
+    {"command": "cervello eval validate reports/task4_python_review/cases", "result": "20 ok, 0 failed"}
+  ]
+}

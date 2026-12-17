@@ -1,0 +1,735 @@
+[
+  {
+    "id": "numpy-broadcast-arrays-none-001",
+    "status": "pending_human_review",
+    "hooman_approved": false,
+    "repo": "numpy/numpy",
+    "clone_dir": "numpy_numpy",
+    "commit_sha": "0fbafa8fce925c199df8375e20db2596e0e8e1ac",
+    "parent_sha": "05dc60cc2af1bd1233cf120ff0c92721ac875a7b",
+    "commit_date": "2026-09-28T22:34:31-04:00",
+    "public_availability_date": "2026-09-28T22:34:31-04:00",
+    "subject": "ENH: Improve performance of np.broadcast_arrays and expire deprecation on writable views (#26214)",
+    "source_url": "https://github.com/numpy/numpy/commit/0fbafa8fce925c199df8375e20db2596e0e8e1ac",
+    "files": [
+      "numpy/lib/_stride_tricks_impl.py",
+      "numpy/lib/tests/test_stride_tricks.py"
+    ],
+    "truth": [
+      {
+        "path": "numpy/lib/_stride_tricks_impl.py",
+        "start_line": 642,
+        "end_line": 645,
+        "category": "logic",
+        "description": "broadcast_arrays() hands raw arguments to np.nditer. A bare None is treated as an output request, so np.broadcast_arrays(arr, None) returns uninitialized writeable memory instead of broadcasting None as an object array."
+      }
+    ],
+    "bug": "np.broadcast_arrays() stopped converting inputs with np.asarray before nditer. None became an uninitialized output, which broke matplotlib bar/hist.",
+    "why_valid": "pending_human_review. Introducing commit for NumPy #26214. Follow-up #32823 and revert #32861 document the None/nditer defect and the unintended read-only change.",
+    "follow_up": "Fixed in eac91c130e046aca48a920af9677e7cdaa5315cc, then fully reverted in 2f1eca306857b641fb0fef0ab854a2d4137e1581.",
+    "evidence": [
+      "https://github.com/numpy/numpy/pull/26214",
+      "https://github.com/numpy/numpy/pull/32823",
+      "https://github.com/numpy/numpy/issues/32854",
+      "https://github.com/numpy/numpy/pull/32861"
+    ],
+    "cutoff": "after 2026-03-31",
+    "target_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "id": "click-fish-completion-newline-001",
+    "status": "pending_human_review",
+    "hooman_approved": false,
+    "repo": "pallets/click",
+    "clone_dir": "pallets_click",
+    "commit_sha": "19fd4d6e18bc9fce451f92f422696b11169faa57",
+    "parent_sha": "c69643b60cf971cd5d8e5d3902632807ceab9b8f",
+    "commit_date": "2026-04-30T00:37:31+01:00",
+    "public_availability_date": "2026-04-30T00:37:31+01:00",
+    "subject": "Fix: Ensure fish completion handles multiline help strings correctly (#3126)",
+    "source_url": "https://github.com/pallets/click/commit/19fd4d6e18bc9fce451f92f422696b11169faa57",
+    "files": [
+      "src/click/shell_completion.py",
+      "tests/test_shell_completion.py"
+    ],
+    "truth": [
+      {
+        "path": "src/click/shell_completion.py",
+        "start_line": 183,
+        "end_line": 183,
+        "category": "integration",
+        "description": "The generated fish script splits each completion on unquoted \\n. Fish treats that as a literal newline, so the completion command is broken across lines and fish completion fails."
+      },
+      {
+        "path": "src/click/shell_completion.py",
+        "start_line": 433,
+        "end_line": 436,
+        "category": "api_contract",
+        "description": "format_completion() now returns type, value, and help separated by real newlines. Fish command substitution flattens those newlines, so the completion protocol no longer matches the fish complete contract."
+      }
+    ],
+    "bug": "The fish completion change replaced the comma/tab protocol with newline-separated fields and an unquoted \\n split, which broke fish completion.",
+    "why_valid": "pending_human_review. Click #3126 later identified as the cause of broken fish completion in #3502/#3504.",
+    "follow_up": "Fixed by reverting the #3126 protocol and escaping help text in b7e5fd4cc7de70280eccd39f2bb956df617e5519.",
+    "evidence": [
+      "https://github.com/pallets/click/pull/3126",
+      "https://github.com/pallets/click/issues/3502",
+      "https://github.com/pallets/click/pull/3504",
+      "https://github.com/pallets/click/commit/b7e5fd4cc7de70280eccd39f2bb956df617e5519"
+    ],
+    "cutoff": "after 2026-03-31",
+    "target_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "id": "pydantic-json-schemas-override-001",
+    "status": "pending_human_review",
+    "hooman_approved": false,
+    "repo": "pydantic/pydantic",
+    "clone_dir": "pydantic_pydantic",
+    "commit_sha": "8fb804027c9bde3c96ec8bb14b7b22affdcb6ae4",
+    "parent_sha": "bb6da4cfbb1f559885ea2fa207ec93853bfeac64",
+    "commit_date": "2026-09-29T18:10:35Z",
+    "public_availability_date": "2026-09-29T18:10:35Z",
+    "subject": "Respect config in `TypeAdapter.json_schemas()` (#13890)",
+    "source_url": "https://github.com/pydantic/pydantic/commit/8fb804027c9bde3c96ec8bb14b7b22affdcb6ae4",
+    "files": [
+      "pydantic/json_schema.py",
+      "pydantic/type_adapter.py",
+      "tests/test_type_adapter.py"
+    ],
+    "truth": [
+      {
+        "path": "pydantic/type_adapter.py",
+        "start_line": 768,
+        "end_line": 768,
+        "category": "api_contract",
+        "description": "TypeAdapter.json_schemas() calls the private _generate_definitions() helper. A custom GenerateJsonSchema.generate_definitions() override is skipped, so callers silently get default schemas."
+      }
+    ],
+    "bug": "json_schemas() bypassed the public generate_definitions() method that subclasses override.",
+    "why_valid": "pending_human_review. Pydantic #13890 later reverted by #13951 after issue #13950.",
+    "follow_up": "Reverted in c821eaccf9873357477a1e7d2d4d12dd4e161c8a.",
+    "evidence": [
+      "https://github.com/pydantic/pydantic/pull/13890",
+      "https://github.com/pydantic/pydantic/issues/13950",
+      "https://github.com/pydantic/pydantic/pull/13951"
+    ],
+    "cutoff": "after 2026-03-31",
+    "target_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "id": "pydantic-failfast-hashable-001",
+    "status": "pending_human_review",
+    "hooman_approved": false,
+    "repo": "pydantic/pydantic",
+    "clone_dir": "pydantic_pydantic",
+    "commit_sha": "c18c773f9b48df16206c9f9c19c2bc1be77dd045",
+    "parent_sha": "a2a6577d4c329dd574a45dbb01a8feaa16b1ad3d",
+    "commit_date": "2026-07-27T07:11:12Z",
+    "public_availability_date": "2026-07-27T07:11:12Z",
+    "subject": "Make `FailFast` hashable (#13503)",
+    "source_url": "https://github.com/pydantic/pydantic/commit/c18c773f9b48df16206c9f9c19c2bc1be77dd045",
+    "files": [
+      "pydantic/types.py"
+    ],
+    "truth": [
+      {
+        "path": "pydantic/types.py",
+        "start_line": 3301,
+        "end_line": 3302,
+        "category": "logic",
+        "description": "FailFast.__hash__ hashes the mutable fail_fast flag. After FailFast(True) is hashed, assigning fail_fast = False changes hash(f), so the object is unsafe as a dict key or set member."
+      }
+    ],
+    "bug": "A mutable metadata object was made hashable, so its hash can change after insertion into a set or dict.",
+    "why_valid": "pending_human_review. Pydantic #13503 later reverted by #13536 because FailFast is mutable.",
+    "follow_up": "Reverted in d4bf6f9dd8496063592d11e3a910a01077bf7680.",
+    "evidence": [
+      "https://github.com/pydantic/pydantic/pull/13503",
+      "https://github.com/pydantic/pydantic/pull/13503#issuecomment-5115655524",
+      "https://github.com/pydantic/pydantic/pull/13536"
+    ],
+    "cutoff": "after 2026-03-31",
+    "target_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "id": "pandas-index-unhashable-001",
+    "status": "pending_human_review",
+    "hooman_approved": false,
+    "repo": "pandas-dev/pandas",
+    "clone_dir": "pandas-dev_pandas",
+    "commit_sha": "0fca9048632f5318b0e833ceef37603d6fdc8695",
+    "parent_sha": "5f178daaff7412ec61a9df2143ee822630bf3022",
+    "commit_date": "2026-04-25T09:48:20-04:00",
+    "public_availability_date": "2026-04-25T09:48:20-04:00",
+    "subject": "BUG: reject unhashable elements in Index constructor (#64798)",
+    "source_url": "https://github.com/pandas-dev/pandas/commit/0fca9048632f5318b0e833ceef37603d6fdc8695",
+    "files": [
+      "pandas/_libs/lib.pyx",
+      "pandas/_libs/lib.pyi",
+      "pandas/core/indexes/base.py",
+      "pandas/core/arrays/datetimelike.py",
+      "pandas/core/reshape/melt.py",
+      "pandas/tests/indexes/test_base.py",
+      "pandas/tests/strings/test_split_partition.py"
+    ],
+    "truth": [
+      {
+        "path": "pandas/core/indexes/base.py",
+        "start_line": 580,
+        "end_line": 582,
+        "category": "api_contract",
+        "description": "Index.__new__ now rejects every unhashable object-dtype element. Existing valid code such as idx.str.split().str.get(0) constructs an Index of lists and starts raising TypeError."
+      }
+    ],
+    "bug": "Unconditional hashability checks on Index construction broke previously valid object-dtype Index uses.",
+    "why_valid": "pending_human_review. pandas #64798 later reverted by #65697 to keep existing Index construction working while the API discussion continued.",
+    "follow_up": "Reverted in 384dfb267957f0e18592de8d884da74454443ae4.",
+    "evidence": [
+      "https://github.com/pandas-dev/pandas/pull/64798",
+      "https://github.com/pandas-dev/pandas/issues/61937#issuecomment-4422321357",
+      "https://github.com/pandas-dev/pandas/pull/65697"
+    ],
+    "cutoff": "after 2026-03-31",
+    "target_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "id": "pandas-nullable-setitem-raise-001",
+    "status": "pending_human_review",
+    "hooman_approved": false,
+    "repo": "pandas-dev/pandas",
+    "clone_dir": "pandas-dev_pandas",
+    "commit_sha": "152c59dfd069fa8beb9b2ad04452bd200682de8a",
+    "parent_sha": "9b90057ce3627a8ba559a565057eb44ddf08586f",
+    "commit_date": "2026-09-17T13:27:07-07:00",
+    "public_availability_date": "2026-09-17T13:27:07-07:00",
+    "subject": "BUG: out-of-range scalar setitem into a numpy-nullable array silently wrapped (GH#48867) (#68943)",
+    "source_url": "https://github.com/pandas-dev/pandas/commit/152c59dfd069fa8beb9b2ad04452bd200682de8a",
+    "files": [
+      "pandas/core/arrays/masked.py",
+      "pandas/tests/arrays/masked/test_indexing.py"
+    ],
+    "truth": [
+      {
+        "path": "pandas/core/arrays/masked.py",
+        "start_line": 425,
+        "end_line": 435,
+        "category": "api_contract",
+        "description": "Out-of-range integer setitem into a numpy-nullable array now raises immediately. The same validator is shared by fillna/where/mask, so those paths raise instead of keeping the previous wrapped-value behavior or going through a deprecation."
+      }
+    ],
+    "bug": "The bounds check turned previously accepted out-of-range nullable writes, including fillna-family paths, into immediate TypeError without a deprecation cycle.",
+    "why_valid": "pending_human_review. pandas #68943 later reverted by #68971 after review asked for a deprecation rather than an immediate raise.",
+    "follow_up": "Reverted in b1c71bf9b7c27b5aff8d3b5340dfe556350a1d6b.",
+    "evidence": [
+      "https://github.com/pandas-dev/pandas/pull/68943",
+      "https://github.com/pandas-dev/pandas/pull/68943#issuecomment-5721044871",
+      "https://github.com/pandas-dev/pandas/pull/68971"
+    ],
+    "cutoff": "after 2026-03-31",
+    "target_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "id": "pandas-iobase-binary-mode-001",
+    "status": "pending_human_review",
+    "hooman_approved": false,
+    "repo": "pandas-dev/pandas",
+    "clone_dir": "pandas-dev_pandas",
+    "commit_sha": "bc7c68a44b71b85991949c0cafe671d3858b6395",
+    "parent_sha": "ba37833b5b98d4b22da41a0ecf7d0cca1039748b",
+    "commit_date": "2026-08-22T14:43:04-07:00",
+    "public_availability_date": "2026-08-22T14:43:04-07:00",
+    "subject": "BUG: read_csv ignored encoding for binary buffers without a mode (GH#52252) (#66914)",
+    "source_url": "https://github.com/pandas-dev/pandas/commit/bc7c68a44b71b85991949c0cafe671d3858b6395",
+    "files": [
+      "pandas/io/common.py",
+      "pandas/tests/io/test_common.py"
+    ],
+    "truth": [
+      {
+        "path": "pandas/io/common.py",
+        "start_line": 1266,
+        "end_line": 1269,
+        "category": "integration",
+        "description": "_is_binary_mode() treats every IOBase handle without a mode as binary. urllib3/requests raw streams are IOBase objects that close themselves at EOF, so get_handle wraps them in TextIOWrapper and later reads raise I/O operation on closed file."
+      }
+    ],
+    "bug": "Broad IOBase binary detection made get_handle wrap self-closing urllib3 streams, which then failed on the EOF read.",
+    "why_valid": "pending_human_review. pandas #66914 later caused the urllib3 closed-file regression documented in #71883/#71983.",
+    "follow_up": "Worked around in bdc52f6af5e65debddaada58b0163f999798b018 and re-landed as 0e93a6884748a269ead954a6acc731fe9c080993 after a whatsnew-only revert.",
+    "evidence": [
+      "https://github.com/pandas-dev/pandas/pull/66914",
+      "https://github.com/pandas-dev/pandas/pull/71883",
+      "https://github.com/pandas-dev/pandas/pull/71983"
+    ],
+    "cutoff": "after 2026-03-31",
+    "target_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "id": "sqlalchemy-fairy-finalize-signature-001",
+    "status": "pending_human_review",
+    "hooman_approved": false,
+    "repo": "sqlalchemy/sqlalchemy",
+    "clone_dir": "sqlalchemy_sqlalchemy",
+    "commit_sha": "79037d05d74208ee3067790e43c61e9e5addb8b5",
+    "parent_sha": "85cafd1a131fa8afeeeab23151940480b3fb0042",
+    "commit_date": "2026-09-08T09:36:29-04:00",
+    "public_availability_date": "2026-09-08T09:36:29-04:00",
+    "subject": "Use weakref.finalize() for connection fairy GC cleanup",
+    "source_url": "https://github.com/sqlalchemy/sqlalchemy/commit/79037d05d74208ee3067790e43c61e9e5addb8b5",
+    "files": [
+      "lib/sqlalchemy/pool/base.py",
+      "lib/sqlalchemy/testing/engines.py",
+      "test/engine/test_pool.py",
+      "test/ext/asyncio/test_engine.py"
+    ],
+    "truth": [
+      {
+        "path": "lib/sqlalchemy/pool/base.py",
+        "start_line": 1229,
+        "end_line": 1237,
+        "category": "error_handling",
+        "description": "The fairy finalizer now calls _finalize_fairy with a changed argument list. Existing call sites that still pass the old weakref argument raise TypeError: _finalize_fairy() got multiple values for argument 'transaction_was_reset' when C extensions are built."
+      }
+    ],
+    "bug": "The weakref.finalize conversion changed _finalize_fairy's signature without updating every caller, including C-extension test paths.",
+    "why_valid": "pending_human_review. SQLAlchemy reverted this same-day change because GitHub Actions failed with that TypeError.",
+    "follow_up": "Reverted in 96f67ba284d6545bba8b9a38db50de84b8a7ff71, then resubmitted as 3c7476cfd650e579fb28a9d769c5677503d675ac.",
+    "evidence": [
+      "https://github.com/sqlalchemy/sqlalchemy/commit/79037d05d74208ee3067790e43c61e9e5addb8b5",
+      "https://github.com/sqlalchemy/sqlalchemy/commit/96f67ba284d6545bba8b9a38db50de84b8a7ff71"
+    ],
+    "cutoff": "after 2026-03-31",
+    "target_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "id": "sqlalchemy-fairy-ref-callback-001",
+    "status": "pending_human_review",
+    "hooman_approved": false,
+    "repo": "sqlalchemy/sqlalchemy",
+    "clone_dir": "sqlalchemy_sqlalchemy",
+    "commit_sha": "3c7476cfd650e579fb28a9d769c5677503d675ac",
+    "parent_sha": "121d0cde4679845a37f39ea36fa16cb2039a82ce",
+    "commit_date": "2026-09-08T13:11:27-04:00",
+    "public_availability_date": "2026-09-08T13:11:27-04:00",
+    "subject": "Use weakref.finalize() for connection fairy GC cleanup; resubmit",
+    "source_url": "https://github.com/sqlalchemy/sqlalchemy/commit/3c7476cfd650e579fb28a9d769c5677503d675ac",
+    "files": [
+      "lib/sqlalchemy/pool/base.py",
+      "lib/sqlalchemy/testing/engines.py",
+      "test/engine/test_pool.py",
+      "test/ext/asyncio/test_cancellation.py"
+    ],
+    "truth": [
+      {
+        "path": "lib/sqlalchemy/pool/base.py",
+        "start_line": 723,
+        "end_line": 725,
+        "category": "concurrency",
+        "description": "fairy_ref is a weakref with no callback. On Python 3.15 the cycle collector clears callback-less weakrefs only after finalizers run, so the fairy finalizer still sees the fairy as alive and never returns the connection to the pool."
+      }
+    ],
+    "bug": "A checked-out connection in a reference cycle is never checked in on Python 3.15, permanently consuming a pool slot.",
+    "why_valid": "pending_human_review. SQLAlchemy issue #13738 and fix a0818447 document the Python 3.15 pool leak.",
+    "follow_up": "Fixed in a0818447f23146fcd5f3d8825eb08d7e50930578 by giving fairy_ref a no-op callback.",
+    "evidence": [
+      "https://github.com/sqlalchemy/sqlalchemy/commit/3c7476cfd650e579fb28a9d769c5677503d675ac",
+      "https://github.com/sqlalchemy/sqlalchemy/issues/13738",
+      "https://github.com/sqlalchemy/sqlalchemy/commit/a0818447f23146fcd5f3d8825eb08d7e50930578"
+    ],
+    "cutoff": "after 2026-03-31",
+    "target_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "id": "pytest-approx-jax-flat-001",
+    "status": "pending_human_review",
+    "hooman_approved": false,
+    "repo": "pytest-dev/pytest",
+    "clone_dir": "pytest-dev_pytest",
+    "commit_sha": "b7c1834d814749a6ee8e3a002deba53068313ec4",
+    "parent_sha": "737d5d89828c11370e944b7d774032c14b70033a",
+    "commit_date": "2026-09-13T09:00:12+02:00",
+    "public_availability_date": "2026-09-13T09:00:12+02:00",
+    "subject": "approx: warn about inexact float tolerances for Decimal",
+    "source_url": "https://github.com/pytest-dev/pytest/commit/b7c1834d814749a6ee8e3a002deba53068313ec4",
+    "files": [
+      "src/_pytest/approx.py",
+      "testing/python/approx.py"
+    ],
+    "truth": [
+      {
+        "path": "src/_pytest/approx.py",
+        "start_line": 1033,
+        "end_line": 1037,
+        "category": "error_handling",
+        "description": "_contains_decimal() reads expected.flat for sequence-like values. A JAX array exposes .flat but raises NotImplementedError, so pytest.approx(jax_array) crashes instead of comparing the arrays."
+      }
+    ],
+    "bug": "The Decimal-tolerance warning path assumed .flat was a safe iteration fallback and did not handle array types whose .flat raises.",
+    "why_valid": "pending_human_review. pytest #15006 / commit b7c1834 later identified as the JAX approx regression in issue #15284.",
+    "follow_up": "Fixed in 564d690c6beb29bc8d92d5f008f8f8802efbe53c.",
+    "evidence": [
+      "https://github.com/pytest-dev/pytest/pull/15006",
+      "https://github.com/pytest-dev/pytest/issues/15284",
+      "https://github.com/pytest-dev/pytest/pull/15285"
+    ],
+    "cutoff": "after 2026-03-31",
+    "target_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "id": "django-sqlite-uri-mkdir-001",
+    "status": "pending_human_review",
+    "hooman_approved": false,
+    "repo": "django/django",
+    "clone_dir": "django_django",
+    "commit_sha": "2f7f30c320b6517d31fb8852db1875ad3a6a774f",
+    "parent_sha": "9332b163a67eabe5bdbf8066b1c5da394be9aa9c",
+    "commit_date": "2026-09-29T11:39:45-04:00",
+    "public_availability_date": "2026-09-29T11:39:45-04:00",
+    "subject": "Fixed #36496 -- Ensured the parent path to a sqlite file exists.",
+    "source_url": "https://github.com/django/django/commit/2f7f30c320b6517d31fb8852db1875ad3a6a774f",
+    "files": [
+      "django/db/backends/sqlite3/base.py",
+      "tests/backends/sqlite/tests.py"
+    ],
+    "truth": [
+      {
+        "path": "django/db/backends/sqlite3/base.py",
+        "start_line": 206,
+        "end_line": 210,
+        "category": "logic",
+        "description": "get_new_connection() treats every non-memory database name as a filesystem path and creates parent directories. A SQLite URI such as file:name?mode=memory is not a path, so the backend creates directories for URI names."
+      }
+    ],
+    "bug": "Parent-directory creation ran for SQLite URI database names.",
+    "why_valid": "pending_human_review. Django later recorded this as Regression in 2f7f30c320b6517d31fb8852db1875ad3a6a774f.",
+    "follow_up": "Fixed in 53155300b4967a7adff142b73b32add8ade44563.",
+    "evidence": [
+      "https://github.com/django/django/commit/2f7f30c320b6517d31fb8852db1875ad3a6a774f",
+      "https://github.com/django/django/commit/53155300b4967a7adff142b73b32add8ade44563"
+    ],
+    "cutoff": "after 2026-03-31",
+    "target_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "id": "django-yaml-sort-keys-001",
+    "status": "pending_human_review",
+    "hooman_approved": false,
+    "repo": "django/django",
+    "clone_dir": "django_django",
+    "commit_sha": "7142667340f78403cbbcaa8f33703c494282b7b7",
+    "parent_sha": "1b0d46f715849de53563aaf6912b4ded7d61641d",
+    "commit_date": "2026-04-19T00:30:37+03:00",
+    "public_availability_date": "2026-04-19T00:30:37+03:00",
+    "subject": "Replaced yaml serializer workaround to preserve dict order with PyYAML's sort_keys=False.",
+    "source_url": "https://github.com/django/django/commit/7142667340f78403cbbcaa8f33703c494282b7b7",
+    "files": [
+      "django/core/serializers/pyyaml.py"
+    ],
+    "truth": [
+      {
+        "path": "django/core/serializers/pyyaml.py",
+        "start_line": 59,
+        "end_line": 64,
+        "category": "api_contract",
+        "description": "yaml.dump() is called with an explicit sort_keys=False and **self.options. If the caller also passes sort_keys in serializer options, dump() receives the keyword twice and crashes."
+      }
+    ],
+    "bug": "Hard-coding sort_keys=False collided with a caller-supplied sort_keys option.",
+    "why_valid": "pending_human_review. Django later recorded this as Regression in 7142667340f78403cbbcaa8f33703c494282b7b7.",
+    "follow_up": "Fixed in a269574f1bcf4716502b9ba8c3492abf15dc93eb by using options.setdefault('sort_keys', False).",
+    "evidence": [
+      "https://github.com/django/django/commit/7142667340f78403cbbcaa8f33703c494282b7b7",
+      "https://github.com/django/django/commit/a269574f1bcf4716502b9ba8c3492abf15dc93eb"
+    ],
+    "cutoff": "after 2026-03-31",
+    "target_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "id": "django-non-atomic-async-001",
+    "status": "pending_human_review",
+    "hooman_approved": false,
+    "repo": "django/django",
+    "clone_dir": "django_django",
+    "commit_sha": "bdbda29c3e126754c3ae04ceb5c5d35d49aae01c",
+    "parent_sha": "7112007fcaf7a7db8a4a6bb1d45b51d8fa41d0b7",
+    "commit_date": "2026-07-13T11:17:57+02:00",
+    "public_availability_date": "2026-07-13T11:17:57+02:00",
+    "subject": "Fixed #29303 -- Avoided mutating original view in non_atomic_requests().",
+    "source_url": "https://github.com/django/django/commit/bdbda29c3e126754c3ae04ceb5c5d35d49aae01c",
+    "files": [
+      "django/db/transaction.py",
+      "tests/handlers/tests.py"
+    ],
+    "truth": [
+      {
+        "path": "django/db/transaction.py",
+        "start_line": 345,
+        "end_line": 347,
+        "category": "api_contract",
+        "description": "_non_atomic_requests() always wraps the view in a synchronous wrapper. An async view is no longer recognized as a coroutine function, so @non_atomic_requests stops working for async views."
+      }
+    ],
+    "bug": "The sync wrapper hid coroutine views from async detection.",
+    "why_valid": "pending_human_review. Django later recorded this as Regression in bdbda29c3e126754c3ae04ceb5c5d35d49aae01c.",
+    "follow_up": "Fixed in 93d7e82b6a67aa56a2d9dababfefb8bda543786e.",
+    "evidence": [
+      "https://github.com/django/django/commit/bdbda29c3e126754c3ae04ceb5c5d35d49aae01c",
+      "https://github.com/django/django/commit/93d7e82b6a67aa56a2d9dababfefb8bda543786e"
+    ],
+    "cutoff": "after 2026-03-31",
+    "target_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "id": "django-form-media-safestring-001",
+    "status": "pending_human_review",
+    "hooman_approved": false,
+    "repo": "django/django",
+    "clone_dir": "django_django",
+    "commit_sha": "bc9bed573ce39c3b739a4a3b7848816d464b6bdc",
+    "parent_sha": "e78a46a8fb291a11a31b6938b5089db1058f3925",
+    "commit_date": "2026-05-21T13:52:53-04:00",
+    "public_availability_date": "2026-05-21T13:52:53-04:00",
+    "subject": "Fixed #37088 -- Included attributes in media object equality.",
+    "source_url": "https://github.com/django/django/commit/bc9bed573ce39c3b739a4a3b7848816d464b6bdc",
+    "files": [
+      "django/forms/widgets.py",
+      "tests/forms_tests/tests/test_media.py"
+    ],
+    "truth": [
+      {
+        "path": "django/forms/widgets.py",
+        "start_line": 154,
+        "end_line": 161,
+        "category": "api_contract",
+        "description": "Media.__init__ converts every str js/css entry into Script or Stylesheet. SafeString is a str subclass, so mark_safe('<script ...>') is treated as an asset path, passed through static(), and percent-encoded instead of being rendered verbatim."
+      }
+    ],
+    "bug": "Normalizing all strings into media assets broke the documented html-safe complete-tag idiom.",
+    "why_valid": "pending_human_review. The later Django fix #37262 restored html-safe media strings. The defective normalization landed in bc9bed573c, after the stylesheet-object feature in 8096b525.",
+    "follow_up": "Fixed in 99d56e5cf15839995f62f24294584f1e2976b1ea.",
+    "evidence": [
+      "https://github.com/django/django/commit/bc9bed573ce39c3b739a4a3b7848816d464b6bdc",
+      "https://github.com/django/django/commit/99d56e5cf15839995f62f24294584f1e2976b1ea"
+    ],
+    "cutoff": "after 2026-03-31",
+    "target_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "id": "django-unique-together-deferred-sql-001",
+    "status": "pending_human_review",
+    "hooman_approved": false,
+    "repo": "django/django",
+    "clone_dir": "django_django",
+    "commit_sha": "cd385e6b8c16b51f68c1f220ff09a4cfd679af0c",
+    "parent_sha": "63ff1142b2f0cba1981825c65b62425e9ff7734b",
+    "commit_date": "2026-06-15T17:40:16-04:00",
+    "public_availability_date": "2026-06-15T17:40:16-04:00",
+    "subject": "Fixed #31317 -- Avoided crash in CreateModel with unique_together and AlterUniqueTogether.",
+    "source_url": "https://github.com/django/django/commit/cd385e6b8c16b51f68c1f220ff09a4cfd679af0c",
+    "files": [
+      "django/db/backends/base/schema.py",
+      "tests/migrations/test_operations.py"
+    ],
+    "truth": [
+      {
+        "path": "django/db/backends/base/schema.py",
+        "start_line": 671,
+        "end_line": 682,
+        "category": "logic",
+        "description": "Removing unique_together deletes the first deferred SQL statement that references the same table and columns. An unrelated deferred statement on those columns can be dropped, so later schema operations lose SQL they still need."
+      }
+    ],
+    "bug": "Deferred-SQL matching was too broad and removed unrelated statements.",
+    "why_valid": "pending_human_review. Django later recorded this as Regression in cd385e6b8c16b51f68c1f220ff09a4cfd679af0c.",
+    "follow_up": "Fixed in f608b2407eb85b6874ba1b80c7fd4967bfef8164 by also requiring an IndexName suffix of _uniq.",
+    "evidence": [
+      "https://github.com/django/django/commit/cd385e6b8c16b51f68c1f220ff09a4cfd679af0c",
+      "https://github.com/django/django/commit/f608b2407eb85b6874ba1b80c7fd4967bfef8164"
+    ],
+    "cutoff": "after 2026-03-31",
+    "target_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "id": "django-formset-sliced-ordering-001",
+    "status": "pending_human_review",
+    "hooman_approved": false,
+    "repo": "django/django",
+    "clone_dir": "django_django",
+    "commit_sha": "856c915326768962806705ca7733e4abbb8f794f",
+    "parent_sha": "08aa1b5ac8fd95d165aad749f3ce29de4aa1be0d",
+    "commit_date": "2026-04-01T13:51:37-04:00",
+    "public_availability_date": "2026-04-01T13:51:37-04:00",
+    "subject": "Fixed #37004 -- Used QuerySet.totally_ordered in BaseModelFormSet.get_queryset() for stable ordering.",
+    "source_url": "https://github.com/django/django/commit/856c915326768962806705ca7733e4abbb8f794f",
+    "files": [
+      "django/forms/models.py",
+      "tests/model_formsets/tests.py"
+    ],
+    "truth": [
+      {
+        "path": "django/forms/models.py",
+        "start_line": 779,
+        "end_line": 781,
+        "category": "logic",
+        "description": "BaseModelFormSet.get_queryset() reorders every queryset that is not totally ordered, including sliced querysets. Calling order_by() on a sliced queryset changes or errors the slice, so formset ordering is no longer preserved."
+      }
+    ],
+    "bug": "Stable formset ordering was applied to sliced querysets that cannot be reordered safely.",
+    "why_valid": "pending_human_review. Django later recorded this as Regression in 856c915326768962806705ca7733e4abbb8f794f.",
+    "follow_up": "Fixed in f0e7bd90884b5da0a7418f3c78d1fd309c905014 by skipping sliced querysets. That follow-up was later reverted on a stable branch; the introducing defect remains the sliced order_by.",
+    "evidence": [
+      "https://github.com/django/django/commit/856c915326768962806705ca7733e4abbb8f794f",
+      "https://github.com/django/django/commit/f0e7bd90884b5da0a7418f3c78d1fd309c905014"
+    ],
+    "cutoff": "after 2026-03-31",
+    "target_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "id": "django-geojson-recursion-001",
+    "status": "pending_human_review",
+    "hooman_approved": false,
+    "repo": "django/django",
+    "clone_dir": "django_django",
+    "commit_sha": "ecb2b77b49890d6b2120f73fb3d7eb7ac7650143",
+    "parent_sha": "af4319f7217e33ad5db747226765f09b49ec07ba",
+    "commit_date": "2026-11-03T08:09:30-05:00",
+    "public_availability_date": "2026-11-03T08:09:30-05:00",
+    "subject": "Fixed CVE-2026-111362 -- Blocked external CRS values in GeoJSON geometries.",
+    "source_url": "https://github.com/django/django/commit/ecb2b77b49890d6b2120f73fb3d7eb7ac7650143",
+    "files": [
+      "django/contrib/gis/gdal/geojson.py",
+      "django/contrib/gis/gdal/geometries.py",
+      "django/contrib/gis/forms/fields.py",
+      "tests/gis_tests/test_geoforms.py"
+    ],
+    "truth": [
+      {
+        "path": "django/contrib/gis/gdal/geojson.py",
+        "start_line": 44,
+        "end_line": 45,
+        "category": "error_handling",
+        "description": "ExternalCRSBlocker.check() calls json.loads() with no RecursionError handler. Deeply nested GeoJSON raises RecursionError instead of ValueError, so form fields cannot turn the failure into ValidationError."
+      }
+    ],
+    "bug": "The new GeoJSON preparser leaked RecursionError from json.loads().",
+    "why_valid": "pending_human_review. Django later recorded this as Regression in ecb2b77b49890d6b2120f73fb3d7eb7ac7650143.",
+    "follow_up": "Fixed in d3954c981368eb4439be63f2f165d400f33bcd70.",
+    "evidence": [
+      "https://github.com/django/django/commit/ecb2b77b49890d6b2120f73fb3d7eb7ac7650143",
+      "https://github.com/django/django/commit/d3954c981368eb4439be63f2f165d400f33bcd70"
+    ],
+    "cutoff": "after 2026-03-31",
+    "target_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "id": "django-accept-header-parse-001",
+    "status": "pending_human_review",
+    "hooman_approved": false,
+    "repo": "django/django",
+    "clone_dir": "django_django",
+    "commit_sha": "7ff7fcc0508864a4bc39693128ace38b1e95a890",
+    "parent_sha": "c88b304cc2d90fc37d3bd1f5f3829706fa6c13bc",
+    "commit_date": "2026-10-06T13:18:23+02:00",
+    "public_availability_date": "2026-10-06T13:18:23+02:00",
+    "subject": "Fixed CVE-2026-84429 -- Simplified parse_header_parameters by leveraging stdlib's Message.",
+    "source_url": "https://github.com/django/django/commit/7ff7fcc0508864a4bc39693128ace38b1e95a890",
+    "files": [
+      "django/utils/http.py",
+      "tests/utils_tests/test_http.py"
+    ],
+    "truth": [
+      {
+        "path": "django/utils/http.py",
+        "start_line": 367,
+        "end_line": 375,
+        "category": "error_handling",
+        "description": "parse_header_parameters() now raises ValueError for unparsable parameters such as RFC 2231 values with an unknown charset. Callers that parse client Accept headers do not catch that error, so a bad media range becomes a server error."
+      }
+    ],
+    "bug": "The stdlib Message parser made previously tolerated Accept values raise, and request parsing did not handle the new error.",
+    "why_valid": "pending_human_review. Django later recorded this as Regression in 7ff7fcc0508864a4bc39693128ace38b1e95a890.",
+    "follow_up": "Fixed in c896b3e536e55ca6cf55515b236ba11cfda072b0 by ignoring unparsable media ranges.",
+    "evidence": [
+      "https://github.com/django/django/commit/7ff7fcc0508864a4bc39693128ace38b1e95a890",
+      "https://github.com/django/django/commit/c896b3e536e55ca6cf55515b236ba11cfda072b0"
+    ],
+    "cutoff": "after 2026-03-31",
+    "target_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "id": "django-boolean-null-negation-001",
+    "status": "pending_human_review",
+    "hooman_approved": false,
+    "repo": "django/django",
+    "clone_dir": "django_django",
+    "commit_sha": "4bbc27c8686f10f9556cef02dbfa9f5157fbcf56",
+    "parent_sha": "b5d9dbdf2bba8df4c85cd0db308b3a467d763d02",
+    "commit_date": "2026-06-03T16:57:18-04:00",
+    "public_availability_date": "2026-06-03T16:57:18-04:00",
+    "subject": "Fixed #36492 -- Restored exact boolean lookup against literals on SQLite.",
+    "source_url": "https://github.com/django/django/commit/4bbc27c8686f10f9556cef02dbfa9f5157fbcf56",
+    "files": [
+      "django/db/backends/base/features.py",
+      "django/db/backends/base/operations.py",
+      "django/db/backends/mysql/operations.py",
+      "django/db/backends/oracle/operations.py",
+      "django/db/backends/postgresql/features.py",
+      "django/db/models/lookups.py",
+      "tests/lookup/tests.py"
+    ],
+    "truth": [
+      {
+        "path": "django/db/backends/base/operations.py",
+        "start_line": 726,
+        "end_line": 739,
+        "category": "logic",
+        "description": "conditional_expression_supported_in_where_clause() now returns False for ordinary conditional expressions on backends without a native boolean field. Negated nullable booleans are then compiled through a CASE that maps NULL to 0, so NULL is not preserved."
+      }
+    ],
+    "bug": "The SQLite boolean-lookup change made negated nullable boolean expressions lose NULL.",
+    "why_valid": "pending_human_review. Django later recorded this as Regression in 4bbc27c8686f10f9556cef02dbfa9f5157fbcf56.",
+    "follow_up": "Fixed in 84bc44fe170cc08106eda73f3a383a39c643d888.",
+    "evidence": [
+      "https://github.com/django/django/commit/4bbc27c8686f10f9556cef02dbfa9f5157fbcf56",
+      "https://github.com/django/django/commit/84bc44fe170cc08106eda73f3a383a39c643d888"
+    ],
+    "cutoff": "after 2026-03-31",
+    "target_model": "gemini-3.5-flash-lite"
+  },
+  {
+    "id": "django-admin-deferred-select-related-001",
+    "status": "pending_human_review",
+    "hooman_approved": false,
+    "repo": "django/django",
+    "clone_dir": "django_django",
+    "commit_sha": "0c634de4e6950ec6fb83ab420b4af9c645b28acd",
+    "parent_sha": "4d455ae2d7689ce066dfffef9fc29a6f6d3ed33e",
+    "commit_date": "2026-05-11T12:32:30-04:00",
+    "public_availability_date": "2026-05-11T12:32:30-04:00",
+    "subject": "Refs #36593 -- Made ModelAdmin.list_select_related = False more efficient.",
+    "source_url": "https://github.com/django/django/commit/0c634de4e6950ec6fb83ab420b4af9c645b28acd",
+    "files": [
+      "django/contrib/admin/views/main.py",
+      "tests/admin_views/tests.py"
+    ],
+    "truth": [
+      {
+        "path": "django/contrib/admin/views/main.py",
+        "start_line": 531,
+        "end_line": 533,
+        "category": "logic",
+        "description": "When list_select_related is False, ChangeList now select_related()s every related list_display field. Deferred foreign keys are joined immediately, so defer() on the changelist queryset is ignored and can reintroduce extra queries or wrong loaded state."
+      }
+    ],
+    "bug": "Automatic changelist joins ignored deferred foreign keys.",
+    "why_valid": "pending_human_review. Django later recorded this as Regression in 0c634de4e6950ec6fb83ab420b4af9c645b28acd.",
+    "follow_up": "Fixed in 8afdd2bda1063a737bca7e3ecfa41bbbaf03c161. That follow-up was later reverted on a stable branch.",
+    "evidence": [
+      "https://github.com/django/django/commit/0c634de4e6950ec6fb83ab420b4af9c645b28acd",
+      "https://github.com/django/django/commit/8afdd2bda1063a737bca7e3ecfa41bbbaf03c161"
+    ],
+    "cutoff": "after 2026-03-31",
+    "target_model": "gemini-3.5-flash-lite"
+  }
+]

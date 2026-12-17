@@ -1,0 +1,13 @@
+id = "pydantic-failfast-hashable-001"
+split = "heldout"
+family = "pydantic"
+source = "historical"
+source_url = "https://github.com/pydantic/pydantic/commit/c18c773f9b48df16206c9f9c19c2bc1be77dd045"
+notes = "pending_human_review. Pydantic #13503 later reverted by #13536 because FailFast is mutable."
+
+[[truth]]
+path = "pydantic/types.py"
+start_line = 3301
+end_line = 3302
+category = "logic"
+description = "FailFast.__hash__ hashes the mutable fail_fast flag. After FailFast(True) is hashed, assigning fail_fast = False changes hash(f), so the object is unsafe as a dict key or set member."

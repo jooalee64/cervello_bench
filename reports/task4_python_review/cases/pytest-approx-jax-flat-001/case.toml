@@ -1,0 +1,13 @@
+id = "pytest-approx-jax-flat-001"
+split = "heldout"
+family = "pytest"
+source = "historical"
+source_url = "https://github.com/pytest-dev/pytest/commit/b7c1834d814749a6ee8e3a002deba53068313ec4"
+notes = "pending_human_review. pytest #15006 / commit b7c1834 later identified as the JAX approx regression in issue #15284."
+
+[[truth]]
+path = "src/_pytest/approx.py"
+start_line = 1033
+end_line = 1037
+category = "error_handling"
+description = "_contains_decimal() reads expected.flat for sequence-like values. A JAX array exposes .flat but raises NotImplementedError, so pytest.approx(jax_array) crashes instead of comparing the arrays."

@@ -1,0 +1,13 @@
+id = "django-accept-header-parse-001"
+split = "heldout"
+family = "django"
+source = "historical"
+source_url = "https://github.com/django/django/commit/7ff7fcc0508864a4bc39693128ace38b1e95a890"
+notes = "pending_human_review. Django later recorded this as Regression in 7ff7fcc0508864a4bc39693128ace38b1e95a890."
+
+[[truth]]
+path = "django/utils/http.py"
+start_line = 367
+end_line = 375
+category = "error_handling"
+description = "parse_header_parameters() now raises ValueError for unparsable parameters such as RFC 2231 values with an unknown charset. Callers that parse client Accept headers do not catch that error, so a bad media range becomes a server error."

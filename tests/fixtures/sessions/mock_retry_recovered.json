@@ -1,0 +1,11 @@
+{
+  "mock": true,
+  "session_id": "mock-retry-recovered",
+  "events": [
+    {"step": 1, "role": "classifier", "type": "llm_call"},
+    {"step": 2, "role": "planner", "type": "llm_call"},
+    {"step": 3, "role": "fixer", "type": "tool_call", "status": "failed", "reason": "tests failed on first attempt"},
+    {"step": 4, "role": "fixer", "type": "tool_call", "status": "ok", "reason": "retry succeeded"},
+    {"step": 5, "role": "reviewer", "type": "llm_call"}
+  ]
+}

@@ -1,0 +1,13 @@
+id = "pandas-index-unhashable-001"
+split = "heldout"
+family = "pandas"
+source = "historical"
+source_url = "https://github.com/pandas-dev/pandas/commit/0fca9048632f5318b0e833ceef37603d6fdc8695"
+notes = "pending_human_review. pandas #64798 later reverted by #65697 to keep existing Index construction working while the API discussion continued."
+
+[[truth]]
+path = "pandas/core/indexes/base.py"
+start_line = 580
+end_line = 582
+category = "api_contract"
+description = "Index.__new__ now rejects every unhashable object-dtype element. Existing valid code such as idx.str.split().str.get(0) constructs an Index of lists and starts raising TypeError."

@@ -1,0 +1,62 @@
+{
+  "task": "task2_eval_noise",
+  "status": "ready_to_run",
+  "gemini_free_access_confirmed": true,
+  "five_repeat_evaluation_executed": false,
+  "waiting_for_approval": true,
+  "credentials": {
+    "shell_GEMINI_API_KEY_before_test": "unset",
+    "launchctl_GEMINI_API_KEY": "unset",
+    "key_supplied_for_this_diagnostic": true,
+    "key_persisted_in_repo": false,
+    "cervello_models_check": "GEMINI_API_KEY set; provider reachable; no model set"
+  },
+  "provider": {
+    "supported": true,
+    "provider_name": "gemini",
+    "kind": "openai_compat",
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "required_env": "GEMINI_API_KEY",
+    "default_model": null,
+    "model_must_be_passed": true,
+    "hardcoded_model_allowlist": false,
+    "free_tier_switch_in_cervello": false,
+    "notes": "Cervello treats Gemini as a bring-your-own-key OpenAI-compatible provider. Free vs paid is determined by the Google AI Studio project attached to the key, not by a Cervello flag."
+  },
+  "cli": {
+    "cervello_eval_binary": null,
+    "installed_cli": "cervello 0.2.0",
+    "eval_commands": [
+      "cervello eval validate <PATHS>...",
+      "cervello eval run --case <CASE> [--provider <PROVIDER>] [--model <MODEL>] [--strategy a|b|c|d] [--json]"
+    ],
+    "repeats_flag_present": false,
+    "dev_split": {
+      "local_case": "/Users/jooalee/cervello-cli/examples/payments-idempotency",
+      "validate": "ok payments-idempotency-001 (dev, 1 truth)",
+      "production_verify_suite_present": false
+    }
+  },
+  "connection_test": {
+    "model": "gemini-3.5-flash-lite",
+    "why_this_model": "Listed by this key, documented Free Tier 'Free of charge', and preferred for a small request.",
+    "models_remote_count": 70,
+    "generate_http_status": 200,
+    "generate_ok": true,
+    "prompt_tokens": 7,
+    "candidates_tokens": 1,
+    "response_preview": "pong",
+    "auth_error": null,
+    "permission_error": null,
+    "quota_error": null,
+    "paid_model_used": false
+  },
+  "proposed_five_repeat_command": "for i in 1 2 3 4 5; do cervello eval run --case /Users/jooalee/cervello-cli/examples/payments-idempotency --provider gemini --model gemini-3.5-flash-lite --json; done",
+  "approval_required_before_run": true,
+  "caveats": [
+    "cervello-eval is still not installed; the verified CLI is cervello eval run.",
+    "The only local split=dev case is the example payments-idempotency-001.",
+    "Hooman's baseline runs were not found.",
+    "The API success proves the key and free-tier model work. The Google project billing page was not independently inspected."
+  ]
+}
