@@ -1,0 +1,13 @@
+{
+  "id": "scikit-learn__scikit-learn-14141",
+  "stage": "dogfood",
+  "repo_url": "https://github.com/scikit-learn/scikit-learn",
+  "base_branch": "main",
+  "ticket_title": "Add joblib in show_versions",
+  "ticket_body": "joblib should be added to the dependencies listed in show_versions or added to the issue template when sklearn version is > 0.20.",
+  "truth_files": [
+    "sklearn/utils/_show_versions.py"
+  ],
+  "hidden_test_cmd": "pytest -rA sklearn/utils/tests/test_show_versions.py",
+  "pinned_sha": "3d997697fdd166eff428ea9fd35734b6a8ba113e"
+}
